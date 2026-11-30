@@ -106,6 +106,8 @@ nav button.on{color:var(--brand);background:var(--chip)}
 #modal .mtop b{font-size:1rem}
 #modal .mbody{flex:1;overflow:auto;padding:20px 18px;display:flex;flex-direction:column;justify-content:center}
 #mja{font-size:clamp(34px,9.5vw,88px);font-weight:900;line-height:1.35;color:#000;white-space:pre-wrap;word-break:break-word;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif}
+#mpr{font-size:clamp(20px,5.2vw,40px);font-weight:800;color:#0b3d91;margin-top:16px;line-height:1.45;word-break:keep-all}
+.jcard .pr{font-size:.8rem;color:var(--brand);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 #mko{font-size:1rem;color:#444;margin-top:18px;border-top:2px dashed #ccc;padding-top:12px;white-space:pre-wrap}
 #modal.rot .mbody{transform:none}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
@@ -139,6 +141,7 @@ nav button.on{color:var(--brand);background:var(--chip)}
   </div>
   <div class="mbody" id="mbody">
     <div id="mja"></div>
+    <div id="mpr"></div>
     <div id="mko"></div>
     <button class="btn solid" id="mPlay" hidden style="margin-top:18px;min-height:64px;font-size:1.2rem">🔊 일본어 음성 다시 듣기</button>
   </div>
@@ -343,8 +346,38 @@ function renderSched(){
    5. 탭: 택시·회화
    ========================================================= */
 function jGrid(list, pre, g){
-  return `<div class="grid2">${list.map((c,i)=>[c,i]).filter(([c])=>!g||c.g===g).map(([c,i])=>`<button class="jcard" data-card="${pre}${i}"><div class="ko">${c.a?'🔊 ':''}${esc(c.k)}</div><div class="ja">${esc(c.ja.replace(/\n/g,''))}</div></button>`).join('')}</div>`;
+  return `<div class="grid2">${list.map((c,i)=>[c,i]).filter(([c])=>!g||c.g===g).map(([c,i])=>`<button class="jcard" data-card="${pre}${i}"><div class="ko">${c.a?'🔊 ':''}${esc(c.k)}</div><div class="ja">${esc(c.ja.replace(/\n/g,''))}</div>${PRON[c.a]?`<div class="pr">${esc(PRON[c.a])}</div>`:''}</button>`).join('')}</div>`;
 }
+// 한글 발음 (음성과 같은 읽기)
+const PRON = {
+"t0": "다이와 로이넷토 호테루 고베 산노미야 프레미아마데 오네가이시마스. 주소와 고베시 추오쿠 산노미야초 잇초메 니노니데스.",
+"t1": "호테루 한큐 그랑레스파이아 오사카마데 오네가이시마스. 그랑그린 오사카 미나미칸노 치카노 쿠루마요세니 츠케테 쿠다사이.",
+"t2": "고베 쿠코 다이니 타미나루마데 오네가이시마스. 고쿠사이센데스.",
+"t3": "누노비키 하부엔노 로프웨이 산로쿠에키마데 오네가이시마스.",
+"t4": "오사카조 코엔마데 오네가이시마스. 나루베쿠 텐슈카쿠니 치카이 토코로데 오로시테 쿠다사이.",
+"c0": "코레이샤가 이마스노데, 시즈카나 이스세키 (마타와 코시츠)오 오네가이 데키마스카.",
+"c1": "요닌데 이치지칸 오네가이시마스. 킨엔노 오헤야데 조이사운도노 헤야오 오네가이시마스. 로쿠짓사이 이조노 시니아 와리비키와 아리마스카.",
+"c2": "나나짓사이노 코레이샤가 후타리 이마스. 시니아 와리비키 (마타와 쿠루마이스노 카시다시)오 오네가이시마스.",
+"c3": "멘제이데 오네가이시마스. 파스포토와 코치라데스.",
+"c4": "토이레와 도코데스카.",
+"c5": "니혼고가 니가테데스. 윳쿠리 하나시테 쿠다사이.",
+"n0": "오스스메와 난데스카.",
+"n1": "토리자라오 욧츠 쿠다사이.",
+"n2": "오미즈 (마타와 아타타카이 오차)오 쿠다사이.",
+"n3": "코레이노 카조쿠가 타베야스이, 야와라카이 료리와 아리마스카.",
+"n4": "오카이케이오 오네가이시마스. 카도데 하라에마스카.",
+"n5": "니모츠오 아즈캇테 이타다케마스카.",
+"n6": "에레베타와 도코니 아리마스카.",
+"n7": "타쿠시 노리바와 도코데스카.",
+"n8": "토랑쿠니 니모츠오 이레테모 이이데스카.",
+"n9": "코코데 토메테 쿠다사이.",
+"n10": "샤신오 톳테 이타다케마스카. 요닌 젠인데 오네가이시마스.",
+"n11": "프레젠토요니 츠츤데 이타다케마스카.",
+"n12": "키분가 와루이데스. 스코시 야스메루 바쇼와 아리마스카.",
+"n13": "치카쿠니 얏쿄쿠와 아리마스카.",
+"n14": "카조쿠토 하구레마시타. 타스케테 쿠다사이.",
+"h0": "칸코쿠카라노 료코샤데스. 니혼노 켄코호켄와 아리마셍. 카이가이료코호켄니 하잇테이마스. 료슈쇼토 신단쇼오 오네가이시마스."
+};
 const TALK_GROUPS = [['food','🍽️ 식당'],['move','🏨 호텔 · 이동'],['shop','🛍️ 쇼핑 · 관광 · 할인'],['help','🆘 몸이 불편할 때 · 도움']];
 function renderTalk(){
   return `<div class="info">👆 카드를 누르면 <b>화면 가득 큰 일본어</b>가 나옵니다. 휴대폰을 기사님·직원에게 그대로 보여 주세요.<br>모든 카드는 <b>일본어 원어민 음성</b>이 자동으로 나옵니다 (오프라인 재생 가능).</div>
@@ -355,6 +388,8 @@ let mScale = 1;
 function openCard(c, title){
   $('#mtitle').textContent = title;
   $('#mja').textContent = c.ja;
+  $('#mpr').textContent = PRON[c.a] ? '🗣️ ' + PRON[c.a] : '';
+  $('#mpr').hidden = !PRON[c.a];
   $('#mko').textContent = '🇰🇷 ' + c.ko;
   playAudio(c.a);
   mScale = 1; $('#mja').style.transform=''; $('#mja').style.fontSize='';
