@@ -1,9 +1,8 @@
 // 오프라인 캐시 (https 또는 localhost에서만 동작)
 // 화면(HTML)은 인터넷 되면 최신본 → 안 되면 캐시, 음성·아이콘은 캐시 우선
-const CACHE = 'hyodo-trip-v6';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg',
-  ...['t0','t1','t2','t3','t4','c0','c1','c2','c3','c4','c5','h0',
-     ...Array.from({length:15},(_,i)=>'n'+i)].map(k => './audio/' + k + '.mp3')];
+const CACHE = 'healing-trip-v7';
+const AUDIO = ["t0", "t1", "t2", "r4", "t3", "t4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "n0", "n1", "n3", "n4", "n5", "n6", "n7", "n8", "n9", "n10", "n11", "n12", "n13", "n14", "c4", "c5", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7"];
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', ...AUDIO.map(k => './audio/' + k + '.mp3')];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -11,9 +10,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-  );
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 

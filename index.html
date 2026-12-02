@@ -11,10 +11,10 @@
 <title>고베·오사카 힐링여행</title>
 <style>
 :root{
+  color-scheme:light;
   --bg:#f2f4f7; --card:#ffffff; --ink:#111111; --sub:#444b55; --line:#d5dae1;
-  --brand:#0b3d91; --brand-ink:#ffffff; --ok:#0a7a3d; --warn:#b00020; --warn-bg:#fff0f0;
-  --sun:#c76a00; --rain:#1d5fd1; --chip:#e8eefb;
-  --fs:17px;
+  --brand:#0b3d91; --ok:#0a7a3d; --warn:#b00020; --warn-bg:#fff0f0;
+  --sun:#c76a00; --rain:#1d5fd1; --chip:#e8eefb; --fs:17px;
 }
 html.big{ --fs:22px; }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -22,62 +22,68 @@ html{font-size:var(--fs)}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
   line-height:1.5;padding-bottom:calc(84px + env(safe-area-inset-bottom));}
-button,input,select{font:inherit;color:inherit}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink);
-  padding:10px 16px;display:flex;align-items:center;gap:10px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px}
 header h1{font-size:1.05rem;margin:0;flex:1;line-height:1.25}
 header small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
 .fontbtn{background:#ffcc00;color:#111;border:0;border-radius:12px;padding:8px 12px;font-weight:800;font-size:.9rem;min-height:44px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:var(--brand)}
 main{padding:14px 16px;max-width:640px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .card h3{margin:0 0 6px;font-size:1.05rem}
 .muted{color:var(--sub);font-size:.88rem}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:8px 12px;font-weight:700;min-height:44px;cursor:pointer;font-size:.9rem}
+.between{justify-content:space-between}
+.btn{border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:8px 12px;font-weight:700;min-height:44px;cursor:pointer;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center}
 .btn.solid{background:var(--brand);color:#fff}
 .btn.ok{border-color:var(--ok);color:var(--ok)}
 .btn.ok.on{background:var(--ok);color:#fff}
-.btn.del{border-color:var(--warn);color:var(--warn)}
 .btn.sm{min-height:36px;padding:4px 10px;font-size:.82rem}
-.daytabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
-.daytabs button{flex:1 0 auto;border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:8px 10px;font-weight:800;min-height:48px;font-size:.9rem}
-.daytabs button.on{background:var(--brand);color:#fff}
+.daytabs,.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
+.daytabs button,.chips button{flex:1 0 auto;border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:8px 10px;font-weight:800;min-height:48px;font-size:.9rem}
+.daytabs button.on,.chips button.on{background:var(--brand);color:#fff}
 .dayhead{background:var(--chip);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .dayhead b{font-size:1.1rem}
-.toggle{display:flex;border:2px solid var(--brand);border-radius:14px;overflow:hidden;margin:8px 0 4px}
-.toggle button{flex:1;border:0;background:#fff;padding:10px 6px;font-weight:800;min-height:48px;font-size:.92rem}
-.toggle button.sun.on{background:var(--sun);color:#fff}
-.toggle button.rain.on{background:var(--rain);color:#fff}
+.toggle{display:flex;border:2px solid var(--brand);border-radius:14px;overflow:hidden;margin:8px 0}
+.toggle button{flex:1;border:0;background:#fff;padding:8px 6px;font-weight:800;min-height:48px;font-size:.88rem;line-height:1.3}
+.toggle button.on{background:var(--brand);color:#fff}
+.toggle button.on.A{background:var(--sun)} .toggle button.on.B{background:var(--rain)}
 .tl{position:relative;padding-left:22px}
 .tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
 .tli{position:relative}
 .tli:before{content:"";position:absolute;left:-19px;top:20px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
 .tli.done:before{background:var(--ok);border-color:var(--ok)}
-.tli.done .card{opacity:.6}
+.tli.done .card{opacity:.65}
 .tli.done h3{text-decoration:line-through}
 .time{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;padding:1px 8px;font-size:.8rem;font-weight:800;margin-bottom:4px}
-.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:.78rem;font-weight:800;margin-left:4px}
-.tag.sun{background:#fff1dc;color:var(--sun)} .tag.rain{background:#e3edff;color:var(--rain)}
+.cost{display:inline-block;background:#fff4d6;color:#7a4b00;border-radius:8px;padding:1px 8px;font-size:.8rem;font-weight:800;margin-left:4px}
 .alert{background:var(--warn-bg);border:3px solid var(--warn);color:var(--warn);border-radius:14px;padding:12px;font-weight:800;margin:8px 0}
 .alert span{display:block;color:#5a0010;font-weight:600;font-size:.88rem;margin-top:2px}
-.info{background:#eef7f1;border:2px solid var(--ok);border-radius:14px;padding:10px 12px;font-size:.9rem;margin:6px 0}
+.alert.top{background:var(--warn);color:#fff;font-size:1.05rem}
+.alert.top span{color:#fff}
+.info{background:#eef7f1;border:2px solid var(--ok);border-radius:14px;padding:10px 12px;font-size:.9rem;margin:6px 0 12px}
+.memo{width:100%;margin-top:8px;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:44px;resize:vertical;font-size:.9rem;background:#fcfcfd}
+.memo:focus{outline:3px solid #ffcc00;border-style:solid}
 ul.clean{margin:6px 0 0;padding-left:1.1em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.jcard{background:#fff;border:2px solid var(--brand);border-radius:16px;padding:14px;text-align:left;min-height:96px;cursor:pointer;width:100%}
+.jcard{background:#fff;border:2px solid var(--brand);border-radius:16px;padding:12px;text-align:left;min-height:96px;cursor:pointer;width:100%;min-width:0}
+.jcard.warnc{border-color:var(--warn)}
 .jcard .ko{font-weight:800;font-size:1rem;color:var(--brand)}
-.jcard .ja{font-size:.82rem;color:var(--sub);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jcard .ja,.jcard .pr{font-size:.8rem;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jcard .ja{color:var(--sub)} .jcard .pr{color:var(--brand);word-break:keep-all}
+.jcard .wtag{display:inline-block;background:var(--warn);color:#fff;border-radius:6px;font-size:.72rem;padding:0 6px;margin-top:4px;font-weight:800}
 .sec-title{font-size:1.05rem;font-weight:800;margin:18px 0 8px}
 label.f{display:block;font-weight:700;font-size:.88rem;margin:8px 0 4px}
 input.in,select.in{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:#fff;font-size:1rem}
-input.in:focus,select.in:focus{outline:3px solid #ffcc00;border-color:var(--brand)}
-.big-num{font-size:1.7rem;font-weight:900;color:var(--brand);word-break:break-all}
+input.in:focus{outline:3px solid #ffcc00;border-color:var(--brand)}
+.big-num{font-size:1.7rem;font-weight:900;color:var(--brand);word-break:break-all;font-variant-numeric:tabular-nums}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;min-height:42px;font-size:.88rem}
 .seg button.on{border-color:var(--brand);background:var(--brand);color:#fff}
 .bar{height:22px;background:#e4e7ec;border-radius:11px;overflow:hidden;margin:8px 0}
 .bar > div{height:100%;background:var(--ok);transition:width .3s}
 .bar.over > div{background:var(--warn)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}
 .exp{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .exp:last-child{border-bottom:0}
 .exp .amt{font-weight:800;text-align:right;white-space:nowrap}
@@ -90,29 +96,34 @@ input.in:focus,select.in:focus{outline:3px solid #ffcc00;border-color:var(--bran
 .chk .txt.warn{color:var(--warn);font-weight:700}
 .x{border:0;background:none;color:var(--warn);font-size:1.3rem;font-weight:900;min-width:40px;min-height:40px;border-radius:10px}
 .x.armed{background:var(--warn);color:#fff;font-size:.85rem;padding:0 8px}
+.copyrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.copyrow:last-child{border-bottom:0}
+.copyrow .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;color:var(--brand);font-size:1.05rem;letter-spacing:.04em;word-break:break-all}
 .calltile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .calltile:last-child{border-bottom:0}
-.calltile a.tel{background:var(--warn);color:#fff;text-decoration:none;border-radius:12px;padding:10px 14px;font-weight:900;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap}
+.calltile a.tel{background:var(--warn);color:#fff;text-decoration:none;border-radius:12px;padding:10px 12px;font-weight:900;min-height:48px;display:inline-flex;align-items:center;white-space:nowrap;font-size:.9rem}
 .calltile a.tel.blue{background:var(--brand)}
-.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:900;letter-spacing:.12em;color:var(--brand)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);
-  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;background:#fff;padding:8px 2px 10px;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;font-weight:800;color:#555}
+.rest h3{display:flex;justify-content:space-between;gap:8px}
+.rest .ja{color:var(--sub);font-size:.85rem}
+.price{color:#7a4b00;font-weight:800;font-size:.9rem}
+.point{background:#eef7f1;border-radius:10px;padding:6px 10px;margin-top:6px;font-size:.9rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:#fff;padding:8px 2px 10px;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:800;color:#555;line-height:1.2}
 nav button .ic{font-size:1.45rem;line-height:1}
 nav button.on{color:var(--brand);background:var(--chip)}
 #modal{position:fixed;inset:0;z-index:100;background:#fff;display:none;flex-direction:column}
 #modal.show{display:flex}
 #modal .mtop{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#111;color:#fff;gap:8px}
 #modal .mtop b{font-size:1rem}
-#modal .mbody{flex:1;overflow:auto;padding:20px 18px;display:flex;flex-direction:column;justify-content:center}
+#modal .mbody{flex:1;overflow:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+#mwarn{background:var(--warn);color:#fff;font-weight:900;border-radius:12px;padding:8px 12px;margin-bottom:14px;font-size:1.1rem}
 #mja{font-size:clamp(34px,9.5vw,88px);font-weight:900;line-height:1.35;color:#000;white-space:pre-wrap;word-break:break-word;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif}
 #mpr{font-size:clamp(20px,5.2vw,40px);font-weight:800;color:#0b3d91;margin-top:16px;line-height:1.45;word-break:keep-all}
-.jcard .pr{font-size:.8rem;color:var(--brand);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 #mko{font-size:1rem;color:#444;margin-top:18px;border-top:2px dashed #ccc;padding-top:12px;white-space:pre-wrap}
-#modal.rot .mbody{transform:none}
 #toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 .offline{background:#ffcc00;color:#111;text-align:center;font-weight:800;font-size:.85rem;padding:4px}
+@media (prefers-reduced-motion: reduce){ .bar > div{transition:none} #toast{transition:none} }
 </style>
 </head>
 <body>
@@ -124,155 +135,424 @@ nav button.on{color:var(--brand);background:var(--chip)}
 <main id="app"></main>
 
 <nav id="nav">
-  <button data-tab="sched"><span class="ic">🗓️</span>일정</button>
+  <button data-tab="sched"><span class="ic">🗓️</span>일정·식당</button>
+  <button data-tab="food"><span class="ic">🍶</span>맛집·주류</button>
   <button data-tab="talk"><span class="ic">🚕</span>택시·회화</button>
-  <button data-tab="money"><span class="ic">💴</span>계산·가계부</button>
-  <button data-tab="check"><span class="ic">✅</span>체크리스트</button>
-  <button data-tab="sos"><span class="ic">🆘</span>비상·정보</button>
+  <button data-tab="money"><span class="ic">💴</span>환율·가계부</button>
+  <button data-tab="check"><span class="ic">🛡️</span>체크·보험</button>
 </nav>
 
 <div id="modal" role="dialog" aria-modal="true">
   <div class="mtop">
     <b id="mtitle"></b>
-    <div class="row">
+    <div class="row" style="flex-wrap:nowrap">
       <button class="btn sm" id="mSize" style="background:#fff">글씨 크기</button>
       <button class="btn sm solid" id="mClose" style="border-color:#fff">닫기 ✕</button>
     </div>
   </div>
-  <div class="mbody" id="mbody">
+  <div class="mbody">
+    <div id="mwarn" hidden></div>
     <div id="mja"></div>
     <div id="mpr"></div>
     <div id="mko"></div>
-    <button class="btn solid" id="mPlay" hidden style="margin-top:18px;min-height:64px;font-size:1.2rem">🔊 일본어 음성 다시 듣기</button>
+    <button class="btn solid" id="mPlay" hidden style="margin-top:18px;min-height:64px;font-size:1.2rem;justify-content:center">🔊 일본어 음성 다시 듣기</button>
   </div>
 </div>
 <div id="toast"></div>
 
 <script>
 /* =========================================================
-   1. 저장소 (localStorage, 실패해도 앱은 동작)
+   0. 개인정보 (예약번호·보험) — 공개 배포 시 분리 가능하도록 한곳에 모음
    ========================================================= */
-const KEY = 'hyodo-trip-2026-v1';
+const PRIVATE = {"flights": [{"name": "이현민", "code": "DWB4XH"}, {"name": "원인숙", "code": "FPUT82"}], "insured": [{"name": "LEE/JUNGMIN", "birth": "83.10.18", "no": "261226909675"}, {"name": "WON/INSOOK", "birth": "54.10.10", "no": "261226909661"}, {"name": "LEE/HYUNMIN", "birth": "86.10.29", "no": "261226909668"}, {"name": "SUH/DONGJA", "birth": "47.12.21", "no": "261226909682"}]};
+
+/* =========================================================
+   1. 저장소
+   ========================================================= */
+const KEY = 'healing-trip-2026-v2';
+const OLD_KEY = 'hyodo-trip-2026-v1';
 const DEFAULT_CHECK = [
-  {id:'b1', cat:'before', text:'아시아나 휠체어 사전 신청 (출발 48시간 전까지)'},
-  {id:'b2', cat:'before', text:'4인 로밍 / eSIM 설정 및 개통 확인'},
-  {id:'b3', cat:'before', text:'만 70세 포함 여행자보험 가입 (4인 모두)'},
-  {id:'b4', cat:'before', text:'여권 4개 — 할인·면세용으로 매일 지참'},
-  {id:'b5', cat:'before', text:'트래블카드 충전 + 엔화 현금 3~5만 엔'},
-  {id:'b6', cat:'before', text:'보조배터리는 기내 수하물로 분리 (위탁 금지)'},
-  {id:'b7', cat:'before', text:'따뜻한 겉옷 · 접이식 우산 (12/6 비 대비)'},
-  {id:'l1', cat:'local', warn:true, text:'⚠️ 한국 반입 금지 약 주의: 이브(EVE) 진통제 일부(알릴이소프로필아세틸요소 성분), 파브론·루루 감기약 일부(코데인류·슈도에페드린 고함량 등) 구매 금지 — 성분 확인 후 구입'},
-  {id:'l2', cat:'local', warn:true, text:'⚠️ 귀국 시 고베공항: 짐 부치기 전 1층 면세 확인 기계에 여권 스캔'},
-  {id:'l3', cat:'local', text:'면세 영수증 · 구매 물품은 개봉하지 말고 한곳에 보관'},
-  {id:'l4', cat:'local', text:'어르신 상비약 · 복용약 매일 챙기기'}
+  {id:'p1', cat:'d1', text:'대형 밴 예약 확정 (2일차 고베→오사카 · 4일차 호텔→고베공항)'},
+  {id:'p2', cat:'d1', text:'예약번호(DWB4XH / FPUT82) 사진첩 저장'},
+  {id:'p3', cat:'d1', text:'AXA 보험 가입확인서 사진첩 저장'},
+  {id:'p4', cat:'d1', text:'Visit Japan Web QR 4인 사진첩 저장'},
+  {id:'p5', cat:'d1', text:'4인 로밍 / eSIM 설정 확인'},
+  {id:'q1', cat:'cabin', text:'여권 4개 (할인·면세용 매일 지참)'},
+  {id:'q2', cat:'cabin', text:'어르신 처방약 (일정 +2일 여유분)'},
+  {id:'q3', cat:'cabin', warn:true, text:'보조배터리: 160Wh 이하·1인 최대 2개·개별 지퍼백/절연테이프 · 선반 보관 금지 · 기내 충전 금지'},
+  {id:'q4', cat:'cabin', text:'카메라 배터리 (기내 수하물)'},
+  {id:'q5', cat:'cabin', text:'엔화 현금 3~5만 엔 · 트래블월렛 충전'},
+  {id:'r1', cat:'ban', text:'삼각대 · 100ml 초과 스프레이는 위탁 수하물로'},
+  {id:'r2', cat:'ban', warn:true, text:'배터리 분리 안 되는 무선 고데기 지참 금지 (압수 주의)'},
+  {id:'r3', cat:'ban', warn:true, text:'이브(EVE)·파브론·루루 일부 제품 구매 금지 (한국 반입 금지 성분) — 성분 확인 후 구입'},
+  {id:'r4', cat:'ban', warn:true, text:'귀국 시 고베공항: 수하물 위탁 전 1층 면세 확인 기계에 여권 스캔'}
 ];
+const CHECK_CATS = [['d1','📋 D-1 필수'],['cabin','🎒 기내 필수'],['ban','🚫 위탁 및 금지']];
+const CATS = ['교통','식비·주류','관광·온천','쇼핑','기타'];
+const PAYS = ['트래블월렛','현금'];
 const defaults = () => ({
-  big:false, tab:'sched', day:0,
-  weather:{d2:'A', d3:'A'}, d3opt:'harukas',
-  done:{},
-  rate:844.37, budget:2850000,
+  big:false, tab:'sched', day:0, foodTab:'kobe',
+  opt:{d1night:'A', d2am:'A', d2back:'A', d3:'A'},
+  done:{}, memo:{},
+  rate:844.37, budget:2100000,
   expenses:[],
   checkItems: DEFAULT_CHECK.map(x=>({...x})),
   checked:{}
 });
 let S;
-try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); }
+try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || 'null') || migrate()); }
 catch(e){ S = defaults(); }
+function migrate(){
+  // v1 앱에서 적은 지출·환율은 가져오기
+  try{
+    const o = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'); if (!o) return {};
+    const cat = {'식비':'식비·주류','입장·온천':'관광·온천'};
+    return { rate:o.rate || 844.37, big:!!o.big,
+      expenses:(o.expenses||[]).map(e=>({...e, cat:cat[e.cat]||e.cat, pay:e.pay==='트래블카드'?'트래블월렛':e.pay})) };
+  }catch(e){ return {}; }
+}
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* =========================================================
-   2. 하드코딩 여행 데이터
+   2. 여행 데이터
    ========================================================= */
 const HOTEL_KOBE = {
-  ko:'다이와로이넷호텔 코베-산노미야 프리미어',
-  ja:'ダイワロイネットホテル神戸三宮PREMIER',
-  addr:'兵庫県神戸市中央区三宮町1-2-2',
+  ko:'다이와로이넷호텔 코베-산노미야 프리미어', ja:'ダイワロイネットホテル神戸三宮PREMIER',
+  addr:'〒650-0021 兵庫県神戸市中央区三宮町1-2-2',
   room:'주니어 스위트(안마의자) · 모더레이트 트윈', nights:'1박 · 12/3(목)~12/4(금)'
 };
 const HOTEL_OSAKA = {
-  ko:'호텔 한큐 그란 레스파이어 오사카',
-  ja:'ホテル阪急グランレスパイア大阪',
-  addr:'大阪府大阪市北区大深町5-54 グラングリーン大阪 南館',
-  room:'클럽 주니어 스위트(27층 라운지 · 4층 우메키타 온천 어르신 2회 무료) · 스탠다드 트윈', nights:'2박 · 12/4(금)~12/6(일)'
+  ko:'호텔 한큐 그란 레스파이어 오사카', ja:'ホテル阪急グランレスパイア大阪',
+  addr:'〒530-0011 大阪府大阪市北区大深町5-54 グラングリーン大阪 南館',
+  pickup:'南館 地下車寄せ (남관 지하 차로 — 비 안 맞고 승하차)',
+  room:'클럽 주니어 스위트 · 27층 라운지(10:00~21:00) · 4층 우메키타 온천 렌 어르신 2분 무료 · 스탠다드 트윈', nights:'2박 · 12/4(금)~12/6(일)'
 };
+const OSAKA_HOTEL_Q = 'ホテル阪急グランレスパイア大阪';
 
-// map: 구글지도 검색어 / plans: 날씨 대안 / maps: 여러 장소
+// opt: 토글 선택지 (S.opt[key] = 'A' | 'B')
 const DAYS = [
  { id:'d1', tab:'1일 12/3', date:'12월 3일 (목)', title:'인천 → 고베', items:[
-   {id:'d1a', time:'08:55~09:10', title:'인천공항 T2 도착 · 수속', desc:'아시아나 OZ1163 · 예약번호 DWB4XH\n만 70세 이상 우대출구(1D·2A) 이용 · 휠체어 지원 요청', map:'인천국제공항 제2여객터미널'},
-   {id:'d1b', time:'11:55 → 14:00', title:'OZ1163 인천 T2 → 고베공항 T2', desc:'도착 후 휠체어 서비스 직원 안내 따라 이동', map:'神戸空港 第2ターミナル'},
-   {id:'d1c', time:'14:30', title:'고베공항 → 호텔 (택시 2대)', desc:'2인씩 나눠 탑승 · [택시·회화] 탭의 "고베 호텔" 카드 보여주기', map:HOTEL_KOBE.ja},
-   {id:'d1d', time:'15:00', title:'호텔 체크인 · 휴식', desc:HOTEL_KOBE.ko+'\n'+HOTEL_KOBE.room, map:HOTEL_KOBE.ja},
-   {id:'d1e', time:'16:30', title:'고베항 유람선 / 포트타워', desc:'포트타워 65세 이상 반값 — 여권 제시\n해질녘 야경이 좋아요', maps:[{l:'유람선 (메리켄파크)', q:'神戸港 遊覧船 メリケンパーク'},{l:'고베 포트타워', q:'神戸ポートタワー'}]},
-   {id:'d1f', time:'18:30', title:'다이마루 백화점 9층 저녁', desc:'식당가 · 의자석 요청 카드 활용', map:'大丸神戸店'}
+   {id:'d1a', time:'08:55~09:10', title:'인천공항 T2 도착 · 수속', desc:'카운터에서 4인 좌석 병합 요청\n만 70세 이상 우대출구(1D·2A) 4인 전원 통과\n예약번호는 [체크·보험] 탭에서 복사', map:'인천국제공항 제2여객터미널'},
+   {id:'d1b', time:'11:55 → 14:00', title:'OZ1163 인천 T2 → 고베공항 T2 (UKB)', desc:'아시아나항공', map:'神戸空港 第2ターミナル'},
+   {id:'d1c', time:'14:30', title:'일반 택시 2대 분승 → 고베 숙소', cost:'약 9,000엔', desc:'2인씩 탑승 · [택시·회화] 탭 "고베 숙소" 카드 보여주기', map:HOTEL_KOBE.ja},
+   {id:'d1d', time:'15:00~16:00', title:'체크인 · 안마의자 휴식', desc:HOTEL_KOBE.ko+'\n'+HOTEL_KOBE.room, map:HOTEL_KOBE.ja},
+   {id:'d1e', time:'17:30', title:'다이마루 백화점 9층 저녁', cost:'4인 약 10,800~14,000엔', desc:'완전 실내 · 엘리베이터 · 생선·튀김·장어 정식', map:'大丸神戸店'},
+   {id:'d1f', time:'19:00', title:'고베항 야경', opt:{key:'d1night', A:'💪 체력 양호', B:'🚶 가벼운 산책',
+     a:{desc:'포트타워 (65세↑ 반값 · 4인 3,000엔)\n또는 로열 프린세스 유람선 (6,800엔)', cost:'3,000~6,800엔', maps:[{l:'포트타워', q:'神戸ポートタワー'},{l:'로열 프린세스', q:'ロイヤルプリンセス 神戸 クルーズ'}]},
+     b:{desc:'하버랜드 수변 평지 산책 20분\n계단 없이 야경 감상', cost:'무료', map:'神戸ハーバーランド umie モザイク'}}}
  ]},
- { id:'d2', tab:'2일 12/4', date:'12월 4일 (금)', title:'고베 → 오사카', toggle:{A:'☀️ 맑음', B:'☔ 비'}, items:[
-   {id:'d2a', time:'08:00', title:'호텔 조식', desc:'천천히 여유 있게', map:HOTEL_KOBE.ja},
-   {id:'d2b', time:'10:00', plans:{
-     A:{title:'누노비키 허브원 (온실)', desc:'로프웨이로 올라가 산책 · 온실은 실내\n로프웨이 산기슭역(신고베역 근처)에서 탑승', map:'布引ハーブ園 ロープウェイ ハーブ園山麓駅'},
-     B:{title:'효고현립미술관 (100% 실내)', desc:'안도 다다오 건축 · 비 와도 쾌적\n시니어 할인 여부 매표소에 문의', map:'兵庫県立美術館'}
-   }},
-   {id:'d2c', time:'12:30', title:'고베규 런치', desc:'의자석/개별실 요청 카드 활용', map:'神戸牛 ランチ 三宮'},
-   {id:'d2d', time:'14:30', title:'전용 승합차로 오사카 이동', desc:'짐 함께 이동 · 약 1시간\n도착지: 그랑그린 오사카 남관 지하 차로', map:HOTEL_OSAKA.ja},
-   {id:'d2e', time:'16:00', title:'체크인 · 27층 클럽 라운지 휴식', desc:HOTEL_OSAKA.ko+'\n'+HOTEL_OSAKA.room, map:HOTEL_OSAKA.ja},
-   {id:'d2f', time:'18:30', title:'3층 스미야키 우나후지 장어덮밥', desc:'그랑그린 오사카 내', map:'うな富士 グラングリーン大阪'},
-   {id:'d2g', time:'20:30', title:'4층 우메키타 온천', desc:'어르신 2회 무료 (클럽 주니어 스위트 혜택)', map:'うめきた温泉 グラングリーン大阪'}
+ { id:'d2', tab:'2일 12/4', date:'12월 4일 (금)', title:'고베 → 오사카', note:'☔ 정오 무렵 고베 약한 비(50%) 대비 — 접이식 우산 지참', items:[
+   {id:'d2a', time:'08:00', title:'조식 · 짐 정리', desc:'체크아웃 전 짐은 프런트에 맡겨도 OK (회화 카드 "짐 맡기기")', map:HOTEL_KOBE.ja},
+   {id:'d2b', time:'09:30', title:'오전 관광', opt:{key:'d2am', A:'🏛️ A 구거류지', B:'🌿 B 누노비키 허브원',
+     a:{desc:'평지 · 무료 · 비 오면 건물로 바로 대피 가능', cost:'무료', map:'神戸旧居留地'},
+     b:{desc:'로프웨이 · 온실 · 무료 족욕', cost:'4인 13,200엔', map:'布引ハーブ園 ロープウェイ'}}},
+   {id:'d2c', time:'11:30', title:'점심 (오픈런 추천)', desc:'이시다 / 모리야 / 다이마루 9층 중 택 1 — [맛집·주류] 탭에 자세히', maps:[{l:'이시다', q:'神戸牛ステーキ 石田'},{l:'모리야', q:'モーリヤ 本店 神戸'},{l:'다이마루', q:'大丸神戸店'}]},
+   {id:'d2d', time:'13:30', title:'대형 밴으로 오사카 이동 (약 50분)', cost:'18,000~25,000엔', desc:'도착: 그랑그린 오사카 남관 지하 차로 하차 (비 안 맞음)', map:OSAKA_HOTEL_Q},
+   {id:'d2e', time:'14:30', title:'체크인 · 27층 클럽 라운지 휴식', desc:'라운지 10:00~21:00\n'+HOTEL_OSAKA.ko, map:OSAKA_HOTEL_Q},
+   {id:'d2f', time:'17:30', title:'우메다 스카이빌딩 (저녁)', cost:'전망대 4인 8,000엔', desc:'1층 25m 트리·크리스마스 마켓 무료\n40층 전망대: 35→39층 에스컬레이터 대신 직원에게 직통 엘리베이터 요청 (회화 카드 "엘리베이터 안내")', map:'梅田スカイビル'},
+   {id:'d2g', time:'19:30', title:'숙소로 귀가', opt:{key:'d2back', A:'🚶 평지 도보', B:'🚕 택시 1대',
+     a:{desc:'평지 도보 700~900m', cost:'무료', map:OSAKA_HOTEL_Q},
+     b:{desc:'택시 1대 약 10분 · 지하 차로 하차 카드 보여주기', cost:'1,000엔 이하', map:OSAKA_HOTEL_Q}}}
  ]},
- { id:'d3', tab:'3일 12/5', date:'12월 5일 (토)', title:'오사카', toggle:{A:'☀️ 맑음 Plan A', B:'☔ 비 Plan B'}, items:[
-   {id:'d3a', time:'10:00', plans:{
-     A:{title:'오사카성 (로드트레인 + 천수각)', desc:'로드트레인으로 천수각까지 편하게 이동\n천수각 내부는 엘리베이터 있음', map:'大阪城天守閣'},
-     B:{title:'실내 코스 중 택1', desc:'', choose:true}
-   }},
-   {id:'d3b', time:'12:30', title:'루쿠아 10층 비빔 (순두부)', desc:'한식이 그리울 때 — 어르신 입맛 맞춤', map:'ビビム ルクア大阪'},
-   {id:'d3c', time:'14:00', title:'한큐 백화점 9층 크리스마스 마켓', desc:'한큐 우메다 본점 9층 축제광장', map:'阪急うめだ本店'},
-   {id:'d3d', time:'15:30', title:'(선택) 우메다 가라오케 1시간', desc:'[택시·회화] 탭 "가라오케" 카드 보여주기 · 금연실·JOYSOUND', maps:[{l:'장카라 시바타초', q:'ジャンカラ 梅田芝田町店'},{l:'빅에코 우메다', q:'ビッグエコー 梅田'}]},
-   {id:'d3e', time:'16:30', title:'호텔 휴식', desc:'라운지 · 온천 2회차 이용 가능', map:HOTEL_OSAKA.ja},
-   {id:'d3f', time:'18:30', title:'우메노하나 두부 가이세키', desc:'개별실 요청 추천', map:'梅の花 梅田'}
+ { id:'d3', tab:'3일 12/5', date:'12월 5일 (토)', title:'오사카', items:[
+   {id:'d3a', time:'08:00', title:'조식 · 여유로운 아침', desc:'라운지 이용 가능', map:OSAKA_HOTEL_Q},
+   {id:'d3b', time:'10:00', title:'오전 관광 (날씨·체력 보고 선택)', opt:{key:'d3', A:'☀️ Plan A 맑음', B:'☔ Plan B 우천·휴식',
+     a:{desc:'오사카성 공원\n로드트레인 65세↑ 300엔 (4인 왕복 3,600엔)\n천수각 엘리베이터 이용 (4인 4,800엔)', cost:'4인 약 8,400엔', map:'大阪城天守閣'},
+     b:{desc:'한큐 백화점 9층 실내 크리스마스 마켓 (무료)\n또는 숙소 4층 우메키타 온천 렌 (어르신 무료 · 남매 2인 5,940엔)', cost:'0~5,940엔', maps:[{l:'한큐 백화점', q:'阪急うめだ本店'},{l:'우메키타 온천', q:'うめきた温泉 蓮'}]}}},
+   {id:'d3c', time:'12:30', title:'루쿠아 10층 한식 비빔 (순두부·비빔밥)', cost:'4인 약 5,600~6,400엔', desc:'오사카역 직결 · 느끼한 속 풀기', map:"bibim' ルクア大阪"},
+   {id:'d3d', time:'14:00', title:'주변 백화점 구경 · 객실 휴식', desc:'무리하지 말고 중간중간 쉬기', map:'ルクア大阪'},
+   {id:'d3e', time:'18:00', title:'저녁 자유시간', desc:'어르신: 객실·라운지 휴식\n남매: 돈키호테 쇼핑 (2026.11 신 면세 — 선결제 후 공항 환급 · 돈키호테 수수료 0% vs 백화점 2.3%, [환율·가계부] 탭 계산기)', map:'ドン・キホーテ 梅田本店'}
  ]},
- { id:'d4', tab:'4일 12/6', date:'12월 6일 (일)', title:'귀국 (비 예보)', items:[
-   {id:'d4a', time:'~10:00', title:'여유로운 아침 · 짐 정리', desc:'체크아웃 12시 전 · 면세품 미개봉 확인', map:HOTEL_OSAKA.ja},
-   {id:'d4b', time:'10:30', title:'이른 점심', desc:'호텔/그랑그린 주변에서 가볍게', map:'グラングリーン大阪 レストラン'},
-   {id:'d4c', time:'11:20', title:'전용차량 출발 (비 예보 대비)', desc:'남관 지하 차로에서 탑승 · 고베공항까지 약 1시간', map:HOTEL_OSAKA.ja},
-   {id:'d4d', time:'12:30', title:'고베공항 T2 도착', desc:'휠체어 지원 요청', map:'神戸空港 第2ターミナル', alert:true},
-   {id:'d4e', time:'15:00 → 17:00', title:'OZ1153 고베 T2 → 인천 T2', desc:'아시아나 · 예약번호 DWB4XH', map:'神戸空港 第2ターミナル'}
+ { id:'d4', tab:'4일 12/6', date:'12월 6일 (일)', title:'귀국', note:'🌧️ 비 60~70% · 13℃로 기온 하강 — 겉옷·우산 손에 들기', banner:true, items:[
+   {id:'d4a', time:'08:00', title:'조식 · 객실 휴식', desc:'면세품은 개봉하지 말고 한 가방에', map:OSAKA_HOTEL_Q},
+   {id:'d4b', time:'11:40', title:'로비에서 미리 체크아웃', cost:'숙박세 약 3,600~4,000엔', desc:'오사카 숙박세 (4인 2박)', map:OSAKA_HOTEL_Q},
+   {id:'d4c', time:'12:00', title:'정각 지하 차로에서 대형 밴 탑승', cost:'16,000~25,000엔', desc:'남관 지하 차로 → 고베공항 T2', map:OSAKA_HOTEL_Q},
+   {id:'d4d', time:'13:00', title:'고베공항 T2 도착', desc:'간사이공항(KIX) 아님!', map:'神戸空港 第2ターミナル', alert:true},
+   {id:'d4e', time:'15:00 → 17:00', title:'OZ1153 고베 T2 → 인천 T2', desc:'아시아나항공', map:'神戸空港 第2ターミナル'}
  ]}
 ];
-const D3_INDOOR = [
-  {id:'harukas', l:'아베노 하루카스 전망대', d:'300m 실내 전망대 · 비 와도 OK', q:'あべのハルカス展望台'},
-  {id:'kaiyukan', l:'가이유칸 (수족관)', d:'완전 실내 · 고래상어', q:'海遊館'},
-  {id:'nmao', l:'국립국제미술관', d:'65세 이상 무료(컬렉션전) · 여권 지참', q:'国立国際美術館'}
-];
 
-const TAXI = [
-  {a:'t0',k:'고베 호텔', ja:'ダイワロイネットホテル神戸三宮PREMIERまでお願いします。\n\n兵庫県神戸市中央区三宮町1-2-2', ko:'다이와로이넷호텔 코베-산노미야 프리미어로 가 주세요.'},
-  {a:'t1',k:'오사카 호텔', ja:'ホテル阪急グランレスパイア大阪までお願いします。\n\nグラングリーン大阪 南館の地下車寄せにつけてください。\n\n大阪市北区大深町5-54', ko:'호텔 한큐 그란 레스파이어 오사카로 가 주세요.\n그랑그린 오사카 남관 지하 차로에 세워 주세요.'},
-  {a:'t2',k:'고베공항 제2터미널', ja:'神戸空港\n第2ターミナルまで\nお願いします。\n（国際線）', ko:'고베공항 제2터미널(국제선)로 가 주세요.'},
-  {a:'t3',k:'누노비키 허브원', ja:'布引ハーブ園\nロープウェイの\nハーブ園山麓駅まで\nお願いします。', ko:'누노비키 허브원 로프웨이 산기슭역(하부역)으로 가 주세요.'},
-  {a:'t4',k:'오사카성', ja:'大阪城公園まで\nお願いします。\n\nなるべく天守閣に近い所で降ろしてください。', ko:'오사카성 공원으로 가 주세요. 가능하면 천수각과 가까운 곳에 내려 주세요.'}
+const REST = {
+ kobe:[
+  {ko:'다이마루 백화점 고베점 9층 식당가', ja:'大丸神戸店 9F レストラン', q:'大丸神戸店', price:'4인 약 10,800~14,000엔', point:'완전 실내 · 엘리베이터 · 생선·튀김·장어 정식'},
+  {ko:'고베규 이시다', ja:'神戸牛ステーキ 石田', q:'神戸牛ステーキ 石田', price:'런치 1인 5,280엔~', point:'평지 도보 5~7분 · 한입 크기로 부드럽게 구워 주는 철판구이 런치'},
+  {ko:'고베규 모리야', ja:'モーリヤ', q:'モーリヤ 本店 神戸', price:'A5 런치 1인 9,820엔~', point:'130년 전통 · 조용하고 정중한 접객'}
+ ],
+ osaka:[
+  {ko:'스미야키 우나후지 (숙소 3층)', ja:'炭焼 うな富士', q:'炭焼 うな富士 グラングリーン大阪', price:'1인 5,640엔~', point:'이동 거리 0 · 숯불 장어덮밥 · 개별실 가능'},
+  {ko:'우메노하나 우메다점', ja:'梅の花 梅田', q:'梅の花 梅田', price:'1인 5,200엔~', point:'수제 두부·유바 가이세키 · 조용한 개별실 · 휠체어 가능 · 소화 잘 됨'},
+  {ko:'루쿠아 10층 비빔', ja:"bibim' ルクア大阪", q:"bibim' ルクア大阪", price:'1인 1,100~1,600엔', point:'오사카역 직결 한식 (순두부찌개·비빔밥) · 느끼한 속 풀기'},
+  {ko:'모리타야 (루쿠아 11층)', ja:'モリタ屋 ルクア大阪', q:'モリタ屋 ルクア大阪', price:'런치·디너', point:'교토 전통 와규 스키야키 · 직원이 직접 구워 줘서 편함'}
+ ]
+};
+// 주류: 직원에게 보여주기 = 주문 카드 (음성 포함)
+const DRINKS = {
+ beer:[
+  {a:'d0', ko:'산토리 더 프리미엄 몰츠', name:'ザ・プレミアム・モルツ', desc:'부드러운 크림 거품 · 어르신 추천', pair:'어떤 음식이든 무난', ja:'ザ・プレミアム・モルツを\nください。', pr:'자 프레미아무 모루츠오 쿠다사이.', kor:'더 프리미엄 몰츠 주세요.'},
+  {a:'d1', ko:'에비스', name:'ヱビス', desc:'깊고 진한 몰트 풍미', pair:'고베규 · 스키야키 반주', ja:'ヱビスビールを\nください。', pr:'에비스 비루오 쿠다사이.', kor:'에비스 맥주 주세요.'},
+  {a:'d2', ko:'아사히 슈퍼드라이 생맥주', name:'アサヒ スーパードライ 生', desc:'깔끔 · 청량', pair:'튀김 · 장어', ja:'アサヒスーパードライの\n生をください。', pr:'아사히 스파도라이노 나마오 쿠다사이.', kor:'아사히 슈퍼드라이 생맥주 주세요.'},
+  {a:'d3', ko:'기린 이치방시보리 / 삿포로 블랙라벨', name:'一番搾り / 黒ラベル', desc:'깔끔한 정통 라거', pair:'편의점 야식', ja:'キリン一番搾り\n（またはサッポロ黒ラベル）を\nください。', pr:'키린 이치방시보리 (마타와 삿포로 쿠로라베루)오 쿠다사이.', kor:'기린 이치방시보리(또는 삿포로 블랙라벨) 주세요.'}
+ ],
+ sake:[
+  {a:'d4', ko:'후쿠쥬 준마이긴죠', name:'福寿 純米吟醸', desc:'고베 나다 대표 · 노벨상 만찬주 · 향긋하고 부드러움', pair:'🌡️ 차갑게 (히야자케)', ja:'福寿の純米吟醸を\n冷やで\nください。', pr:'후쿠쥬노 쥰마이긴죠오 히야데 쿠다사이.', kor:'후쿠쥬 준마이긴죠 차갑게 주세요.'},
+  {a:'d5', ko:'닷사이 준마이 다이긴죠 45 / 39', name:'獺祭', desc:'화사한 과일 향 · 호불호 없는 인기주 · 선물용 추천', pair:'🌡️ 차갑게', ja:'獺祭を\n冷たいので\nください。', pr:'닷사이오 츠메타이노데 쿠다사이.', kor:'닷사이 차갑게 주세요.'},
+  {a:'d6', ko:'쿠보타 센주', name:'久保田 千寿', desc:'담백하고 깔끔 · 두부·회·장어와 찰떡궁합', pair:'🌡️ 차갑게 / 미지근하게', ja:'久保田 千寿を\n冷や（またはぬる燗）で\nください。', pr:'쿠보타 센쥬오 히야 (마타와 누루캉)데 쿠다사이.', kor:'쿠보타 센주 차갑게(또는 미지근하게) 주세요.'},
+  {a:'d7', ko:'키쿠마사무네 / 하쿠츠루', name:'菊正宗 / 白鶴', desc:'고베 전통 사케', pair:'🌡️ 겨울엔 따뜻하게 (아츠캉)', ja:'菊正宗か白鶴を\n熱燗で\nください。', pr:'키쿠마사무네카 하쿠츠루오 아츠캉데 쿠다사이.', kor:'키쿠마사무네나 하쿠츠루 따뜻하게(아츠캉) 주세요.'}
+ ]
+};
+// 일본어 카드 (택시·회화) — 빌드 시 주입
+const CARDS = [
+{
+"a": "t0",
+"g": "taxi",
+"k": "① 고베 숙소",
+"ja": "ダイワロイネットホテル神戸三宮PREMIERまでお願いします。\n\n兵庫県神戸市中央区三宮町1-2-2",
+"ko": "다이와로이넷호텔 코베-산노미야 프리미어로 가 주세요.",
+"pr": "다이와 로이넷토 호테루 고베 산노미야 프레미아마데 오네가이시마스. 주소와 고베시 추오쿠 산노미야초 잇초메 니노니데스."
+},
+{
+"a": "t1",
+"g": "taxi",
+"k": "② 오사카 숙소 지하 차로",
+"ja": "ホテル阪急グランレスパイア大阪までお願いします。\n\nグラングリーン大阪 南館の地下車寄せにつけてください。\n\n大阪市北区大深町5-54",
+"ko": "호텔 한큐 그란 레스파이어 오사카로 가 주세요.\n그랑그린 오사카 남관 지하 차로에 세워 주세요.",
+"pr": "호테루 한큐 그랑레스파이아 오사카마데 오네가이시마스. 그랑그린 오사카 미나미칸노 치카노 쿠루마요세니 츠케테 쿠다사이."
+},
+{
+"a": "t2",
+"g": "taxi",
+"k": "③ 귀국 공항 (고베공항 T2)",
+"ja": "神戸空港\n第2ターミナルまで\nお願いします。\n（国際線）",
+"ko": "고베공항 제2터미널(국제선)로 가 주세요.",
+"pr": "고베 쿠코 다이니 타미나루마데 오네가이시마스. 고쿠사이센데스.",
+"warn": "간사이공항(KIX) 아님!"
+},
+{
+"a": "r4",
+"g": "taxi",
+"k": "④ 천천히 운전",
+"ja": "高齢者がいますので、\nゆっくり運転して\nください。",
+"ko": "어르신이 계시니 천천히 운전해 주세요.",
+"pr": "코레이샤가 이마스노데, 윳쿠리 운텐시테 쿠다사이."
+},
+{
+"a": "t3",
+"g": "taxi",
+"k": "누노비키 허브원",
+"ja": "布引ハーブ園\nロープウェイの\nハーブ園山麓駅まで\nお願いします。",
+"ko": "누노비키 허브원 로프웨이 산기슭역으로 가 주세요.",
+"pr": "누노비키 하부엔노 로프웨이 산로쿠에키마데 오네가이시마스."
+},
+{
+"a": "t4",
+"g": "taxi",
+"k": "오사카성",
+"ja": "大阪城公園まで\nお願いします。\n\nなるべく天守閣に近い所で降ろしてください。",
+"ko": "오사카성 공원으로 가 주세요. 가능하면 천수각과 가까운 곳에 내려 주세요.",
+"pr": "오사카조 코엔마데 오네가이시마스. 나루베쿠 텐슈카쿠니 치카이 토코로데 오로시테 쿠다사이."
+},
+{
+"a": "r5",
+"g": "must",
+"k": "⑤ 식당 의자석",
+"ja": "4人です。\n高齢者がいますので、\n静かなテーブル席を\nお願いします。",
+"ko": "4명입니다. 어르신이 계셔서 조용한 테이블석으로 부탁드립니다.",
+"pr": "요닌데스. 코레이샤가 이마스노데, 시즈카나 테부루세키오 오네가이시마스."
+},
+{
+"a": "r6",
+"g": "must",
+"k": "⑥ 고기 부드럽게·덜 짜게",
+"ja": "高齢者が食べますので、\n柔らかく焼いて\n少し薄味に\nしてください。",
+"ko": "어르신이 드시니 부드럽게 구워 주시고 조금 싱겁게 해 주세요.",
+"pr": "코레이샤가 타베마스노데, 야와라카쿠 야이테, 스코시 우스아지니 시테 쿠다사이."
+},
+{
+"a": "r7",
+"g": "must",
+"k": "⑦ 생맥주·사케 주문",
+"ja": "生ビールと、\nおすすめの日本酒を\nお願いします。\n\n冷酒（または熱燗）で\nお願いします。",
+"ko": "생맥주와 추천 사케 부탁합니다. 차갑게(또는 따뜻하게) 부탁합니다.",
+"pr": "나마비루토, 오스스메노 니혼슈오 오네가이시마스. 레이슈 (마타와 아츠캉)데 오네가이시마스."
+},
+{
+"a": "r8",
+"g": "must",
+"k": "⑧ 따뜻한 물·차",
+"ja": "温かいお水\n（またはお茶）を\nいただけますか？",
+"ko": "따뜻한 물(또는 차) 주실 수 있나요?",
+"pr": "아타타카이 오미즈 (마타와 오차)오 이타다케마스카."
+},
+{
+"a": "r9",
+"g": "must",
+"k": "⑨ 시니어 할인",
+"ja": "70歳以上が\n2人います。\n\nシニア割引は\nありますか？",
+"ko": "70세 이상이 2명 있습니다. 시니어 할인 되나요?",
+"pr": "나나짓사이 이조가 후타리 이마스. 시니아 와리비키와 아리마스카."
+},
+{
+"a": "r10",
+"g": "must",
+"k": "⑩ 휠체어 대여",
+"ja": "車椅子を\n借りられますか？",
+"ko": "휠체어를 빌릴 수 있나요?",
+"pr": "쿠루마이스오 카리라레마스카."
+},
+{
+"a": "r11",
+"g": "must",
+"k": "⑪ 엘리베이터 안내 (스카이빌딩)",
+"ja": "エスカレーターが\n難しいので、\nエレベーターを\n案内していただけますか？",
+"ko": "에스컬레이터가 어려워서요. 엘리베이터로 안내해 주실 수 있나요?",
+"pr": "에스카레타가 무즈카시이노데, 에레베타오 안나이시테 이타다케마스카."
+},
+{
+"a": "r12",
+"g": "must",
+"k": "⑫ 면세 요청",
+"ja": "免税手続きを\nお願いします。",
+"ko": "면세 수속 부탁드립니다.",
+"pr": "멘제이 테츠즈키오 오네가이시마스."
+},
+{
+"a": "r13",
+"g": "must",
+"k": "⑬ 보험용 서류",
+"ja": "海外旅行保険の\n請求用に、\n領収書と診断書を\nお願いします。",
+"ko": "해외여행보험 청구용으로 영수증과 진단서를 부탁드립니다.",
+"pr": "카이가이료코호켄노 세이큐요니, 료슈쇼토 신단쇼오 오네가이시마스."
+},
+{
+"a": "n0",
+"g": "more",
+"k": "👍 추천 메뉴",
+"ja": "おすすめは\n何ですか。",
+"ko": "추천 메뉴는 무엇인가요?",
+"pr": "오스스메와 난데스카."
+},
+{
+"a": "n1",
+"g": "more",
+"k": "🍽️ 앞접시 4개",
+"ja": "取り皿を\n4つください。",
+"ko": "앞접시 4개 주세요.",
+"pr": "토리자라오 욧츠 쿠다사이."
+},
+{
+"a": "n3",
+"g": "more",
+"k": "🥢 부드러운 음식",
+"ja": "高齢の家族が食べやすい、\nやわらかい料理は\nありますか。",
+"ko": "어르신이 드시기 편한 부드러운 음식이 있나요?",
+"pr": "코레이노 카조쿠가 타베야스이, 야와라카이 료리와 아리마스카."
+},
+{
+"a": "n4",
+"g": "more",
+"k": "💳 계산 · 카드 결제",
+"ja": "お会計を\nお願いします。\n\nカードで払えますか。",
+"ko": "계산해 주세요. 카드로 결제되나요?",
+"pr": "오카이케이오 오네가이시마스. 카도데 하라에마스카."
+},
+{
+"a": "n5",
+"g": "more",
+"k": "🧳 짐 맡기기",
+"ja": "荷物を\n預かって\nいただけますか。",
+"ko": "짐을 맡아 주실 수 있나요?",
+"pr": "니모츠오 아즈캇테 이타다케마스카."
+},
+{
+"a": "n6",
+"g": "more",
+"k": "🛗 엘리베이터 위치",
+"ja": "エレベーターは\nどこにありますか。",
+"ko": "엘리베이터는 어디인가요?",
+"pr": "에레베타와 도코니 아리마스카."
+},
+{
+"a": "n7",
+"g": "more",
+"k": "🚖 택시 타는 곳",
+"ja": "タクシー乗り場は\nどこですか。",
+"ko": "택시 타는 곳은 어디인가요?",
+"pr": "타쿠시 노리바와 도코데스카."
+},
+{
+"a": "n8",
+"g": "more",
+"k": "🧳 트렁크에 짐",
+"ja": "トランクに\n荷物を入れても\nいいですか。",
+"ko": "트렁크에 짐을 넣어도 될까요?",
+"pr": "토랑쿠니 니모츠오 이레테모 이이데스카."
+},
+{
+"a": "n9",
+"g": "more",
+"k": "✋ 여기서 세워 주세요",
+"ja": "ここで\n止めてください。",
+"ko": "여기서 세워 주세요.",
+"pr": "코코데 토메테 쿠다사이."
+},
+{
+"a": "n10",
+"g": "more",
+"k": "📸 사진 부탁",
+"ja": "写真を\n撮っていただけますか。\n\n4人全員で\nお願いします。",
+"ko": "사진 좀 찍어 주실 수 있나요? 4명 다 나오게 부탁드립니다.",
+"pr": "샤신오 톳테 이타다케마스카. 요닌 젠인데 오네가이시마스."
+},
+{
+"a": "n11",
+"g": "more",
+"k": "🎁 선물 포장",
+"ja": "プレゼント用に\n包んで\nいただけますか。",
+"ko": "선물용으로 포장해 주실 수 있나요?",
+"pr": "프레젠토요니 츠츤데 이타다케마스카."
+},
+{
+"a": "n12",
+"g": "more",
+"k": "😣 몸이 안 좋아요",
+"ja": "気分が悪いです。\n\n少し休める場所は\nありますか。",
+"ko": "몸이 안 좋아요. 잠시 쉴 수 있는 곳이 있나요?",
+"pr": "키분가 와루이데스. 스코시 야스메루 바쇼와 아리마스카."
+},
+{
+"a": "n13",
+"g": "more",
+"k": "💊 근처 약국",
+"ja": "近くに\n薬局は\nありますか。",
+"ko": "근처에 약국이 있나요?",
+"pr": "치카쿠니 얏쿄쿠와 아리마스카."
+},
+{
+"a": "n14",
+"g": "more",
+"k": "🆘 가족을 잃어버렸어요",
+"ja": "家族と\nはぐれました。\n\n助けてください。",
+"ko": "가족과 떨어졌어요. 도와주세요.",
+"pr": "카조쿠토 하구레마시타. 타스케테 쿠다사이."
+},
+{
+"a": "c4",
+"g": "more",
+"k": "🚻 화장실 위치",
+"ja": "トイレは\nどこですか。",
+"ko": "화장실이 어디인가요?",
+"pr": "토이레와 도코데스카."
+},
+{
+"a": "c5",
+"g": "more",
+"k": "🐢 천천히 말해 주세요",
+"ja": "日本語が苦手です。\nゆっくり話して\nください。",
+"ko": "일본어가 서툴러요. 천천히 말씀해 주세요.",
+"pr": "니혼고가 니가테데스. 윳쿠리 하나시테 쿠다사이."
+}
 ];
-const TALK = [
-  {a:'c0',g:'food',k:'🍽️ 식당 — 조용한 자리', ja:'高齢者がいますので、\n静かな椅子席\n（または個室）を\nお願いできますか。', ko:'어르신이 계셔서 조용한 의자석(또는 개별실)으로 부탁드립니다.'},
-  {a:'c1',g:'shop',k:'🎤 가라오케', ja:'4人で、1時間\nお願いします。\n\n禁煙のお部屋で、\nJOYSOUNDの部屋を\nお願いします。\n\n60歳以上の\nシニア割引はありますか。', ko:'4명, 1시간, 금연실, 조이사운드(JOYSOUND) 방으로 부탁합니다. 60세 이상 시니어 할인 되나요?'},
-  {a:'c2',g:'shop',k:'🧓 시니어 할인 · 휠체어', ja:'70歳の高齢者が\n2人います。\n\nシニア割引\n（または車椅子の貸し出し）を\nお願いします。', ko:'만 70세 어르신 2분입니다. 시니어 할인(또는 휠체어 대여) 부탁드립니다.'},
-  {a:'c3',g:'shop',k:'🛍️ 면세 부탁', ja:'免税でお願いします。\nパスポートはこちらです。', ko:'면세로 부탁합니다. 여권 여기 있습니다.'},
-  {a:'c4',g:'move',k:'🚻 화장실 위치', ja:'トイレは\nどこですか。', ko:'화장실이 어디인가요?'},
-  {a:'c5',g:'help',k:'🐢 천천히 말해 주세요', ja:'日本語が苦手です。\nゆっくり話して\nください。', ko:'일본어가 서툴러요. 천천히 말씀해 주세요.'},
-  {a:"n0",g:"food",k:"👍 추천 메뉴", ja:"おすすめは\n何ですか。", ko:"추천 메뉴는 무엇인가요?"},
-  {a:"n1",g:"food",k:"🍽️ 앞접시 4개", ja:"取り皿を\n4つください。", ko:"앞접시 4개 주세요."},
-  {a:"n2",g:"food",k:"🫖 물 · 따뜻한 차", ja:"お水（または温かいお茶）を\nください。", ko:"물(또는 따뜻한 차) 주세요."},
-  {a:"n3",g:"food",k:"🥢 부드러운 음식", ja:"高齢の家族が食べやすい、\nやわらかい料理は\nありますか。", ko:"어르신이 드시기 편한 부드러운 음식이 있나요?"},
-  {a:"n4",g:"food",k:"💳 계산 · 카드 결제", ja:"お会計を\nお願いします。\n\nカードで払えますか。", ko:"계산해 주세요. 카드로 결제되나요?"},
-  {a:"n5",g:"move",k:"🧳 짐 맡기기", ja:"荷物を\n預かって\nいただけますか。", ko:"짐을 맡아 주실 수 있나요?"},
-  {a:"n6",g:"move",k:"🛗 엘리베이터 위치", ja:"エレベーターは\nどこにありますか。", ko:"엘리베이터는 어디인가요?"},
-  {a:"n7",g:"move",k:"🚖 택시 타는 곳", ja:"タクシー乗り場は\nどこですか。", ko:"택시 타는 곳은 어디인가요?"},
-  {a:"n8",g:"move",k:"🧳 트렁크에 짐", ja:"トランクに\n荷物を入れても\nいいですか。", ko:"트렁크에 짐을 넣어도 될까요?"},
-  {a:"n9",g:"move",k:"✋ 여기서 세워 주세요", ja:"ここで\n止めてください。", ko:"여기서 세워 주세요."},
-  {a:"n10",g:"shop",k:"📸 사진 부탁", ja:"写真を\n撮っていただけますか。\n\n4人全員で\nお願いします。", ko:"사진 좀 찍어 주실 수 있나요? 4명 다 나오게 부탁드립니다."},
-  {a:"n11",g:"shop",k:"🎁 선물 포장", ja:"プレゼント用に\n包んで\nいただけますか。", ko:"선물용으로 포장해 주실 수 있나요?"},
-  {a:"n12",g:"help",k:"😣 몸이 안 좋아요", ja:"気分が悪いです。\n\n少し休める場所は\nありますか。", ko:"몸이 안 좋아요. 잠시 쉴 수 있는 곳이 있나요?"},
-  {a:"n13",g:"help",k:"💊 근처 약국", ja:"近くに\n薬局は\nありますか。", ko:"근처에 약국이 있나요?"},
-  {a:"n14",g:"help",k:"🆘 가족을 잃어버렸어요", ja:"家族と\nはぐれました。\n\n助けてください。", ko:"가족과 떨어졌어요. 도와주세요."}
-];
+const TALK_GROUPS = [['taxi','🚕 택시 (필수)'],['must','💬 필수 회화'],['more','➕ 더 많은 회화']];
 
 /* =========================================================
    3. 유틸
@@ -284,316 +564,286 @@ const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const yen = n => '¥' + Math.round(n).toLocaleString('ko-KR');
 const toKRW = y => y * S.rate / 100;
 const mapUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const numVal = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,'')); return isNaN(n) ? 0 : n; };
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1600); }
 async function copy(text){
   try { await navigator.clipboard.writeText(text); }
   catch(e){ const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); }
   toast('복사했어요 ✓');
 }
-const numVal = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,'')); return isNaN(n) ? 0 : n; };
-
-/* =========================================================
-   4. 탭: 일정
-   ========================================================= */
-function mapBtns(it){
-  const list = it.maps ? it.maps : (it.map ? [{l:'구글 지도', q:it.map}] : []);
+// 삭제 버튼: 첫 탭은 '삭제?'로 바뀌고 3초 안에 한 번 더 누르면 삭제
+function arm(t){
+  if (t.dataset.armed === '1') return true;
+  t.dataset.armed = '1'; const old = t.textContent; t.textContent = '삭제?'; t.classList.add('armed');
+  setTimeout(()=>{ if (t.isConnected){ t.dataset.armed=''; t.textContent = old; t.classList.remove('armed'); } }, 3000);
+  return false;
+}
+function mapBtns(o){
+  const list = o.maps ? o.maps : (o.map ? [{l:'구글 지도', q:o.map}] : []);
   return list.map(m => `<a class="btn sm" href="${mapUrl(m.q)}" target="_blank" rel="noopener">📍 ${esc(m.l)}</a>`).join('');
 }
+
+/* =========================================================
+   4. 일정·식당 탭
+   ========================================================= */
 function renderSched(){
   const d = DAYS[S.day];
   let h = `<div class="daytabs">${DAYS.map((x,i)=>`<button data-day="${i}" class="${i===S.day?'on':''}">${x.tab}</button>`).join('')}</div>`;
+  if (d.banner) h += `<div class="alert top">⚠️ 수하물 위탁 전 1층 면세 확인 기계 여권 스캔 필수!<span>짐을 부치기 전에 4명 모두 여권을 스캔해야 면세 환급을 받을 수 있어요.</span></div>`;
   const doneCnt = d.items.filter(it=>S.done[it.id]).length;
-  h += `<div class="dayhead"><b>${d.date} · ${d.title}</b><div class="muted">완료 ${doneCnt} / ${d.items.length}</div>`;
-  if (d.toggle){
-    const w = S.weather[d.id];
-    h += `<div class="toggle"><button class="sun ${w==='A'?'on':''}" data-w="A">${d.toggle.A}</button><button class="rain ${w==='B'?'on':''}" data-w="B">${d.toggle.B}</button></div>
-          <div class="muted">아침에 일기예보 보고 눌러 주세요 (아래 일정이 바뀝니다)</div>`;
-  }
-  h += `</div><div class="tl">`;
+  h += `<div class="dayhead"><b>${d.date} · ${d.title}</b><div class="muted">완료 ${doneCnt} / ${d.items.length}</div>${d.note?`<div style="margin-top:4px;font-weight:700">${esc(d.note)}</div>`:''}</div><div class="tl">`;
   d.items.forEach(it=>{
-    let title = it.title, desc = it.desc, extra = '', tag = '', node = it;
-    if (it.plans){
-      const w = S.weather[d.id]; const p = it.plans[w];
-      title = p.title; desc = p.desc; node = p;
-      tag = w==='A' ? '<span class="tag sun">맑음</span>' : '<span class="tag rain">비</span>';
-      if (p.choose){
-        extra = `<div class="seg" style="margin-top:6px">${D3_INDOOR.map(o=>`<button data-d3="${o.id}" class="${S.d3opt===o.id?'on':''}">${esc(o.l)}</button>`).join('')}</div>`;
-        const o = D3_INDOOR.find(x=>x.id===S.d3opt) || D3_INDOOR[0];
-        desc = '✔ 선택: ' + o.l + '\n' + o.d;
-        node = {map:o.q};
-      }
+    let o = it, tog = '';
+    if (it.opt){
+      const v = S.opt[it.opt.key] || 'A'; o = Object.assign({}, it, v==='A' ? it.opt.a : it.opt.b);
+      tog = `<div class="toggle">${['A','B'].map(k=>`<button class="${k} ${v===k?'on':''}" data-opt="${it.opt.key}" data-v="${k}">${esc(it.opt[k])}</button>`).join('')}</div>`;
     }
     const isDone = !!S.done[it.id];
     h += `<div class="tli ${isDone?'done':''}"><div class="card">
-      <span class="time">${esc(it.time)}</span>${tag}
-      <h3>${esc(title)}</h3>
-      ${desc?`<div class="muted">${nl(desc)}</div>`:''}
-      ${extra}
-      ${it.alert?`<div class="alert">⚠️ 짐 부치기 전! 1층 면세 확인 기계에 여권 스캔 필수<span>스캔 안 하면 면세 환급을 못 받고, 짐을 부치면 물품 확인이 어려워요. 4명 모두 여권 꺼내 두기.</span></div>`:''}
+      <span class="time">${esc(it.time)}</span>${o.cost?`<span class="cost">💴 ${esc(o.cost)}</span>`:''}
+      <h3>${esc(it.title)}</h3>${tog}
+      ${o.desc?`<div class="muted">${nl(o.desc)}</div>`:''}
+      ${it.alert?`<div class="alert">⚠️ 짐 부치기 전! 1층 면세 확인 기계에 여권 스캔<span>간사이공항이 아니라 고베공항 T2입니다.</span></div>`:''}
       <div class="row" style="margin-top:10px">
         <button class="btn ok ${isDone?'on':''}" data-done="${it.id}">${isDone?'✔ 완료됨':'☐ 완료 체크'}</button>
-        ${mapBtns(node)}
-      </div></div></div>`;
+        ${mapBtns(o)}
+      </div>
+      <textarea class="memo" id="memo-${it.id}" data-memo="${it.id}" rows="1" placeholder="✏️ 메모 (자동 저장)">${esc(S.memo[it.id]||'')}</textarea>
+    </div></div>`;
   });
-  h += `</div>`;
-  if (S.day===0 || S.day===3){
-    h += `<div class="info">✈️ 아시아나 예약번호 <b>DWB4XH</b> · 휠체어 지원은 출발 48시간 전까지 신청 (체크리스트 탭)</div>`;
+  return h + `</div>`;
+}
+
+/* =========================================================
+   5. 맛집·주류 탭
+   ========================================================= */
+function renderFood(){
+  const tabs = [['kobe','🍖 고베 식당'],['osaka','🍱 오사카 식당'],['beer','🍺 추천 맥주'],['sake','🍶 추천 사케']];
+  let h = `<div class="chips">${tabs.map(([k,l])=>`<button data-ftab="${k}" class="${S.foodTab===k?'on':''}">${l}</button>`).join('')}</div>`;
+  if (REST[S.foodTab]){
+    h += REST[S.foodTab].map(r=>`<div class="card rest">
+      <h3><span>${esc(r.ko)}</span></h3>
+      <div class="ja">${esc(r.ja)}</div>
+      <div class="price">💴 ${esc(r.price)}</div>
+      <div class="point">👵 ${esc(r.point)}</div>
+      <div class="row" style="margin-top:8px">${mapBtns({map:r.q})}<button class="btn sm" data-copy="${esc(r.ja)}">이름 복사</button></div>
+    </div>`).join('');
+    h += `<div class="info">자리 잡을 때는 [택시·회화] 탭의 <b>"식당 의자석"</b>·<b>"고기 부드럽게"</b> 카드를 보여 주세요.</div>`;
+  } else {
+    h += `<div class="info">🔊 <b>직원에게 보여주기</b>를 누르면 주문 문장이 큰 글씨와 음성으로 나옵니다.</div>`;
+    h += DRINKS[S.foodTab].map((x,i)=>`<div class="card rest">
+      <h3><span>${esc(x.ko)}</span></h3>
+      <div style="font-size:1.2rem;font-weight:900;font-family:'Hiragino Sans','Noto Sans JP',sans-serif">${esc(x.name)}</div>
+      <div class="muted">${esc(x.desc)}</div>
+      <div class="point">${S.foodTab==='beer'?'🍽️ ':''}${esc(x.pair)}</div>
+      <button class="btn solid" style="margin-top:8px;width:100%;justify-content:center" data-drink="${S.foodTab}:${i}">🔊 직원에게 보여주기</button>
+    </div>`).join('');
   }
   return h;
 }
 
 /* =========================================================
-   5. 탭: 택시·회화
+   6. 택시·회화 탭
    ========================================================= */
-function jGrid(list, pre, g){
-  return `<div class="grid2">${list.map((c,i)=>[c,i]).filter(([c])=>!g||c.g===g).map(([c,i])=>`<button class="jcard" data-card="${pre}${i}"><div class="ko">${c.a?'🔊 ':''}${esc(c.k)}</div><div class="ja">${esc(c.ja.replace(/\n/g,''))}</div>${PRON[c.a]?`<div class="pr">${esc(PRON[c.a])}</div>`:''}</button>`).join('')}</div>`;
-}
-// 한글 발음 (음성과 같은 읽기)
-const PRON = {
-"t0": "다이와 로이넷토 호테루 고베 산노미야 프레미아마데 오네가이시마스. 주소와 고베시 추오쿠 산노미야초 잇초메 니노니데스.",
-"t1": "호테루 한큐 그랑레스파이아 오사카마데 오네가이시마스. 그랑그린 오사카 미나미칸노 치카노 쿠루마요세니 츠케테 쿠다사이.",
-"t2": "고베 쿠코 다이니 타미나루마데 오네가이시마스. 고쿠사이센데스.",
-"t3": "누노비키 하부엔노 로프웨이 산로쿠에키마데 오네가이시마스.",
-"t4": "오사카조 코엔마데 오네가이시마스. 나루베쿠 텐슈카쿠니 치카이 토코로데 오로시테 쿠다사이.",
-"c0": "코레이샤가 이마스노데, 시즈카나 이스세키 (마타와 코시츠)오 오네가이 데키마스카.",
-"c1": "요닌데 이치지칸 오네가이시마스. 킨엔노 오헤야데 조이사운도노 헤야오 오네가이시마스. 로쿠짓사이 이조노 시니아 와리비키와 아리마스카.",
-"c2": "나나짓사이노 코레이샤가 후타리 이마스. 시니아 와리비키 (마타와 쿠루마이스노 카시다시)오 오네가이시마스.",
-"c3": "멘제이데 오네가이시마스. 파스포토와 코치라데스.",
-"c4": "토이레와 도코데스카.",
-"c5": "니혼고가 니가테데스. 윳쿠리 하나시테 쿠다사이.",
-"n0": "오스스메와 난데스카.",
-"n1": "토리자라오 욧츠 쿠다사이.",
-"n2": "오미즈 (마타와 아타타카이 오차)오 쿠다사이.",
-"n3": "코레이노 카조쿠가 타베야스이, 야와라카이 료리와 아리마스카.",
-"n4": "오카이케이오 오네가이시마스. 카도데 하라에마스카.",
-"n5": "니모츠오 아즈캇테 이타다케마스카.",
-"n6": "에레베타와 도코니 아리마스카.",
-"n7": "타쿠시 노리바와 도코데스카.",
-"n8": "토랑쿠니 니모츠오 이레테모 이이데스카.",
-"n9": "코코데 토메테 쿠다사이.",
-"n10": "샤신오 톳테 이타다케마스카. 요닌 젠인데 오네가이시마스.",
-"n11": "프레젠토요니 츠츤데 이타다케마스카.",
-"n12": "키분가 와루이데스. 스코시 야스메루 바쇼와 아리마스카.",
-"n13": "치카쿠니 얏쿄쿠와 아리마스카.",
-"n14": "카조쿠토 하구레마시타. 타스케테 쿠다사이.",
-"h0": "칸코쿠카라노 료코샤데스. 니혼노 켄코호켄와 아리마셍. 카이가이료코호켄니 하잇테이마스. 료슈쇼토 신단쇼오 오네가이시마스."
-};
-const TALK_GROUPS = [['food','🍽️ 식당'],['move','🏨 호텔 · 이동'],['shop','🛍️ 쇼핑 · 관광 · 할인'],['help','🆘 몸이 불편할 때 · 도움']];
 function renderTalk(){
-  return `<div class="info">👆 카드를 누르면 <b>화면 가득 큰 일본어</b>가 나옵니다. 휴대폰을 기사님·직원에게 그대로 보여 주세요.<br>모든 카드는 <b>일본어 원어민 음성</b>이 자동으로 나옵니다 (오프라인 재생 가능).</div>
-  <div class="sec-title">🚕 택시 목적지</div>${jGrid(TAXI,'t')}
-  ${TALK_GROUPS.map(([g,t])=>`<div class="sec-title">${t}</div>${jGrid(TALK,'c',g)}`).join('')}`;
+  return `<div class="info">👆 카드를 누르면 <b>화면 가득 큰 일본어 + 한글 발음 + 음성</b>이 나옵니다. 휴대폰을 기사님·직원에게 그대로 보여 주세요.</div>` +
+    TALK_GROUPS.map(([g,t])=>`<div class="sec-title">${t}</div><div class="grid2">${
+      CARDS.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>`<button class="jcard ${c.warn?'warnc':''}" data-card="${i}">
+        <div class="ko">🔊 ${esc(c.k)}</div>${c.warn?`<div class="wtag">${esc(c.warn)}</div>`:''}
+        <div class="ja">${esc(c.ja.replace(/\n/g,''))}</div><div class="pr">${esc(c.pr)}</div></button>`).join('')
+    }</div>`).join('');
 }
-let mScale = 1;
-function openCard(c, title){
-  $('#mtitle').textContent = title;
+const player = new Audio(); let curAudio = null, mScale = 1;
+function openCard(c){
+  $('#mtitle').textContent = c.k;
+  $('#mwarn').hidden = !c.warn; $('#mwarn').textContent = c.warn ? '⚠️ ' + c.warn : '';
   $('#mja').textContent = c.ja;
-  $('#mpr').textContent = PRON[c.a] ? '🗣️ ' + PRON[c.a] : '';
-  $('#mpr').hidden = !PRON[c.a];
+  $('#mpr').textContent = c.pr ? '🗣️ ' + c.pr : ''; $('#mpr').hidden = !c.pr;
   $('#mko').textContent = '🇰🇷 ' + c.ko;
-  playAudio(c.a);
-  mScale = 1; $('#mja').style.transform=''; $('#mja').style.fontSize='';
+  mScale = 1; $('#mja').style.fontSize = '';
   $('#modal').classList.add('show');
   try{ history.pushState({modal:1}, ''); }catch(e){}
+  curAudio = c.a || null; $('#mPlay').hidden = !c.a; player.pause();
+  if (c.a){ player.src = 'audio/' + c.a + '.mp3'; player.currentTime = 0; player.play().catch(()=>{}); }
 }
-const player = new Audio(); let curAudio = null;
-function playAudio(a){
-  curAudio = a || null; $('#mPlay').hidden = !a;
-  player.pause(); if (!a) return;
-  player.src = 'audio/' + a + '.mp3'; player.currentTime = 0;
-  player.play().catch(()=>{});
-}
-$('#mPlay').onclick = () => { if (curAudio){ player.currentTime = 0; player.play().catch(()=>toast('음성을 재생할 수 없어요')); } };
 function closeCard(){ $('#modal').classList.remove('show'); player.pause(); }
 $('#mClose').onclick = () => { try{ if (history.state && history.state.modal){ history.back(); return; } }catch(e){} closeCard(); };
-$('#mSize').onclick = () => {
-  mScale = mScale >= 1.3 ? 0.75 : +(mScale + 0.15).toFixed(2);
-  $('#mja').style.fontSize = `calc(clamp(34px,9.5vw,88px) * ${mScale})`;
-};
+$('#mSize').onclick = () => { mScale = mScale >= 1.3 ? 0.75 : +(mScale + 0.15).toFixed(2); $('#mja').style.fontSize = `calc(clamp(34px,9.5vw,88px) * ${mScale})`; };
+$('#mPlay').onclick = () => { if (curAudio){ player.currentTime = 0; player.play().catch(()=>toast('음성을 재생할 수 없어요')); } };
 window.addEventListener('popstate', closeCard);
 
 /* =========================================================
-   6. 탭: 계산기·가계부
+   7. 환율·가계부 탭
    ========================================================= */
-let calcYen = '', calcWon = '', tfPrice = '', expCur = 'JPY', expCat = '식비', expPay = '트래블카드';
-const CATS = ['교통','식비','입장·온천','쇼핑','기타'];
-const PAYS = ['트래블카드','현금'];
-function expKRW(e){ return e.cur==='JPY' ? toKRW(e.amt) : e.amt; }
+let calcYen = '', calcWon = '', tfPrice = '', tfMode = 'pre', expCur = 'JPY', expCat = '식비·주류', expPay = '트래블월렛';
+const expKRW = e => e.cur==='JPY' ? toKRW(e.amt) : e.amt;
 function renderMoney(){
   const total = S.expenses.reduce((a,e)=>a+expKRW(e),0);
-  const left = S.budget - total; const pct = S.budget>0 ? Math.min(100, total/S.budget*100) : 0;
-  const byCat = CATS.map(c=>[c, S.expenses.filter(e=>e.cat===c).reduce((a,e)=>a+expKRW(e),0)]);
-  const byPay = PAYS.map(p=>[p, S.expenses.filter(e=>e.pay===p).reduce((a,e)=>a+expKRW(e),0)]);
+  const left = S.budget - total, pct = S.budget>0 ? Math.min(100, total/S.budget*100) : 0;
+  const sumBy = (f, list) => list.map(v=>[v, S.expenses.filter(e=>e[f]===v).reduce((a,e)=>a+expKRW(e),0)]);
   const yenTotal = S.expenses.filter(e=>e.cur==='JPY').reduce((a,e)=>a+e.amt,0);
-
   return `
   <div class="card">
-    <h3>💰 4인 공금 예산</h3>
-    <div class="row" style="justify-content:space-between"><span class="muted">총 지출</span><b>${won(total)}</b></div>
+    <h3>💰 현장 예산 (4인 공금)</h3>
+    <div class="kv"><span class="muted">사용액</span><b>${won(total)}</b></div>
     <div class="bar ${left<0?'over':''}"><div style="width:${pct}%"></div></div>
-    <div class="row" style="justify-content:space-between"><span class="muted">잔액 (${pct.toFixed(0)}% 사용)</span><b style="color:${left<0?'var(--warn)':'var(--ok)'}">${won(left)}</b></div>
-    <div class="muted" style="margin-top:4px">1인당 부담 ${won(total/4)} · 엔화 지출 합계 ${yen(yenTotal)}</div>
-    <label class="f">목표 예산 (원)</label>
+    <div class="kv"><span class="muted">잔액 (${pct.toFixed(0)}% 사용)</span><b style="color:${left<0?'var(--warn)':'var(--ok)'}">${won(left)}</b></div>
+    <div class="muted" style="margin-top:4px">1인당 ${won(total/4)} · 엔화 지출 ${yen(yenTotal)}<br>※ AXA 여행자보험 139,570원은 별도 기결제</div>
+    <label class="f" for="budget">현장 목표 예산 (원)</label>
     <input class="in" id="budget" inputmode="numeric" value="${S.budget.toLocaleString('ko-KR')}">
   </div>
 
   <div class="card">
-    <h3>💱 빠른 환산기</h3>
-    <label class="f">환율: 100엔 = ? 원</label>
+    <h3>💱 엔화 ↔ 한화</h3>
+    <label class="f" for="rate">환율: 100엔 = ? 원</label>
     <input class="in" id="rate" inputmode="decimal" value="${S.rate}">
-    <label class="f">엔화 입력 (¥)</label>
+    <label class="f" for="cYen">엔화 (¥)</label>
     <input class="in" id="cYen" inputmode="numeric" placeholder="예: 3000" value="${esc(calcYen)}">
     <div class="big-num" id="cYenOut">${calcYen?won(toKRW(numVal(calcYen))):'—'}</div>
-    <div class="seg" style="margin-top:6px">${[500,1000,3000,5000,10000].map(v=>`<button data-qy="${v}">¥${v.toLocaleString()}</button>`).join('')}</div>
-    <label class="f">원화 → 엔화 (원)</label>
+    <div class="seg" style="margin-top:6px">${[1000,3000,5000,10000,30000].map(v=>`<button data-qy="${v}">¥${v.toLocaleString()}</button>`).join('')}</div>
+    <label class="f" for="cWon">원화 → 엔화 (원)</label>
     <input class="in" id="cWon" inputmode="numeric" placeholder="예: 50000" value="${esc(calcWon)}">
     <div class="big-num" id="cWonOut" style="font-size:1.3rem">${calcWon?yen(numVal(calcWon)*100/S.rate):'—'}</div>
   </div>
 
   <div class="card">
-    <h3>🧾 신 면세(2026.11~) 환급 계산</h3>
-    <div class="muted">2026년 11월부터 일본 면세는 <b>결제 시 소비세 10%를 먼저 내고</b>, 출국 시 공항에서 확인 후 돌려받는 방식입니다. 상품 가격(세금 제외)을 넣으세요.</div>
-    <label class="f">상품 가격 (세금 제외, ¥)</label>
+    <h3>🧾 2026 신 면세 계산기</h3>
+    <div class="muted">2026년 11월부터는 <b>계산할 때 소비세 10%를 먼저 내고</b>, 출국할 때 공항에서 확인받은 뒤 돌려받습니다.</div>
+    <div class="seg" style="margin-top:8px">
+      <button data-tfm="pre" class="${tfMode==='pre'?'on':''}">세전 가격 입력</button>
+      <button data-tfm="post" class="${tfMode==='post'?'on':''}">세후(영수증) 가격 입력</button>
+    </div>
+    <label class="f" for="tfPrice">${tfMode==='pre'?'상품 가격 (세금 제외, ¥)':'계산한 금액 (세금 포함, ¥)'}</label>
     <input class="in" id="tfPrice" inputmode="numeric" placeholder="예: 20000" value="${esc(tfPrice)}">
-    <button class="btn solid" id="tfBtn" style="width:100%;margin-top:10px">면세 선결제·환급 계산하기</button>
     <div id="tfOut" style="margin-top:10px">${tfHtml()}</div>
   </div>
 
   <div class="card">
     <h3>✍️ 지출 기록</h3>
-    <label class="f">금액</label>
+    <label class="f" for="eAmt">금액</label>
     <div class="row" style="flex-wrap:nowrap">
-      <input class="in" id="eAmt" inputmode="numeric" placeholder="금액" style="flex:1">
+      <input class="in" id="eAmt" inputmode="numeric" placeholder="금액" style="flex:1;min-width:0">
       <div class="seg" style="flex:0 0 auto">${['JPY','KRW'].map(c=>`<button data-ecur="${c}" class="${expCur===c?'on':''}">${c==='JPY'?'¥ 엔':'₩ 원'}</button>`).join('')}</div>
     </div>
     <label class="f">카테고리</label>
     <div class="seg">${CATS.map(c=>`<button data-ecat="${c}" class="${expCat===c?'on':''}">${c}</button>`).join('')}</div>
     <label class="f">결제수단</label>
-    <div class="seg">${PAYS.map(p=>`<button data-epay="${p}" class="${expPay===p?'on':''}">${p==='현금'?'💵 현금':'💳 트래블카드'}</button>`).join('')}</div>
-    <label class="f">메모 (선택)</label>
+    <div class="seg">${PAYS.map(p=>`<button data-epay="${p}" class="${expPay===p?'on':''}">${p==='현금'?'💵 현금':'💳 트래블월렛'}</button>`).join('')}</div>
+    <label class="f" for="eMemo">메모 (선택)</label>
     <input class="in" id="eMemo" placeholder="예: 다이마루 저녁">
-    <button class="btn solid" id="eAdd" style="width:100%;margin-top:12px;min-height:52px">+ 지출 추가</button>
+    <button class="btn solid" id="eAdd" style="width:100%;margin-top:12px;min-height:52px;justify-content:center">+ 지출 추가</button>
   </div>
 
   <div class="card">
     <h3>📊 분류별 합계</h3>
-    ${byCat.map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${c}</span><b>${won(v)}</b></div>`).join('')}
+    ${sumBy('cat',CATS).map(([c,v])=>`<div class="kv"><span>${c}</span><b>${won(v)}</b></div>`).join('')}
     <hr style="border:0;border-top:1px solid var(--line)">
-    ${byPay.map(([c,v])=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${c}</span><b>${won(v)}</b></div>`).join('')}
+    ${sumBy('pay',PAYS).map(([c,v])=>`<div class="kv"><span>${c}</span><b>${won(v)}</b></div>`).join('')}
   </div>
 
   <div class="card">
     <h3>📋 지출 내역 (${S.expenses.length}건)</h3>
     ${S.expenses.length ? S.expenses.slice().reverse().map(e=>`
       <div class="exp">
-        <div style="flex:1">
+        <div style="flex:1;min-width:0">
           <div><span class="pill">${esc(e.cat)}</span> <span class="pill" style="background:#eee;color:#333">${esc(e.pay)}</span></div>
           <div class="muted">${esc(e.memo||'')} ${esc(e.date)}</div>
         </div>
         <div class="amt">${e.cur==='JPY'?yen(e.amt)+'<div class="muted">'+won(toKRW(e.amt))+'</div>':won(e.amt)}</div>
         <button class="x" data-edel="${e.id}" aria-label="삭제">✕</button>
-      </div>`).join('') : '<div class="muted">아직 기록이 없어요.</div>'}
+      </div>`).join('') : '<div class="muted">아직 기록이 없어요. 위에서 첫 지출을 추가해 보세요.</div>'}
   </div>`;
 }
 function tfHtml(){
-  const p = numVal(tfPrice); if (!p) return '';
-  const tax = p * 0.10, paid = p + tax;
+  const v = numVal(tfPrice); if (!v) return '';
+  const base = tfMode==='pre' ? v : v/1.1, tax = base*0.10, paid = base + tax;
   const row = (name, fee) => {
-    const feeAmt = paid * fee; const refund = Math.max(0, tax - feeAmt); const net = paid - refund;
+    const feeAmt = paid*fee, refund = Math.max(0, tax-feeAmt), net = paid-refund;
     return `<div class="card" style="margin:0 0 8px;background:#fafbfd">
       <b>${name} (수수료 ${(fee*100).toFixed(1)}%)</b>
-      <div class="row" style="justify-content:space-between"><span>결제 시 선결제액</span><b>${yen(paid)} <span class="muted">(${won(toKRW(paid))})</span></b></div>
-      <div class="row" style="justify-content:space-between"><span>수수료</span><b>-${yen(feeAmt)}</b></div>
-      <div class="row" style="justify-content:space-between"><span>환급 예상액</span><b style="color:var(--ok)">${yen(refund)} <span class="muted">(${won(toKRW(refund))})</span></b></div>
-      <div class="row" style="justify-content:space-between"><span>최종 실부담</span><b>${yen(net)} <span class="muted">(${won(toKRW(net))})</span></b></div>
+      <div class="kv"><span>계산 시 선결제</span><b>${yen(paid)} <span class="muted">${won(toKRW(paid))}</span></b></div>
+      <div class="kv"><span>수수료</span><b>-${yen(feeAmt)}</b></div>
+      <div class="kv"><span>공항 환급 예상</span><b style="color:var(--ok)">${yen(refund)} <span class="muted">${won(toKRW(refund))}</span></b></div>
+      <div class="kv"><span>최종 실부담</span><b>${yen(net)} <span class="muted">${won(toKRW(net))}</span></b></div>
     </div>`;
   };
-  return row('돈키호테', 0) + row('백화점', 0.023) +
-    `<div class="muted">※ 수수료는 세금 포함 결제액 기준 추정치입니다. 실제 환급액·방식(카드 환불 등)은 매장 안내를 따르세요.</div>`;
+  return row('돈키호테', 0) + row('백화점', 0.023) + `<div class="muted">※ 수수료는 세금 포함 결제액 기준 추정입니다. 실제 환급액은 매장 안내를 따르세요.</div>`;
 }
 
 /* =========================================================
-   7. 탭: 체크리스트
+   8. 체크·보험 탭
    ========================================================= */
 function renderCheck(){
+  const P = PRIVATE;
   const sec = (cat, title) => {
-    const items = S.checkItems.filter(x=>x.cat===cat);
-    const done = items.filter(x=>S.checked[x.id]).length;
-    const pct = items.length ? done/items.length*100 : 0;
+    const items = S.checkItems.filter(x=>x.cat===cat), done = items.filter(x=>S.checked[x.id]).length;
     return `<div class="card">
       <h3>${title} <span class="muted">${done}/${items.length}</span></h3>
-      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="bar"><div style="width:${items.length?done/items.length*100:0}%"></div></div>
       ${items.map(x=>`<div class="chk ${S.checked[x.id]?'on':''}">
-        <input type="checkbox" data-chk="${x.id}" ${S.checked[x.id]?'checked':''} aria-label="${esc(x.text)}">
-        <div class="txt ${x.warn?'warn':''}" data-chk-txt="${x.id}">${esc(x.text)}</div>
+        <input type="checkbox" id="ck-${x.id}" data-chk="${x.id}" ${S.checked[x.id]?'checked':''}>
+        <label class="txt ${x.warn?'warn':''}" for="ck-${x.id}">${esc(x.text)}</label>
         <button class="x" data-cdel="${x.id}" aria-label="삭제">✕</button>
       </div>`).join('') || '<div class="muted">항목이 없어요.</div>'}
       <div class="row" style="margin-top:10px;flex-wrap:nowrap">
-        <input class="in" id="add-${cat}" placeholder="항목 직접 추가" style="flex:1">
+        <input class="in" id="add-${cat}" placeholder="항목 직접 추가" style="flex:1;min-width:0">
         <button class="btn solid" data-cadd="${cat}">추가</button>
       </div>
     </div>`;
   };
-  return sec('before','🧳 출발 전') + sec('local','🇯🇵 현지 주의사항') +
-    `<button class="btn" id="ckReset" style="width:100%">기본 항목 다시 불러오기</button>`;
-}
-
-/* =========================================================
-   8. 탭: 비상·정보
-   ========================================================= */
-function renderSos(){
+  const copyRow = (label, val, sub) => `<div class="copyrow"><div style="min-width:0"><div class="muted">${esc(label)}</div><div class="v">${esc(val)}</div>${sub?`<div class="muted">${esc(sub)}</div>`:''}</div><button class="btn sm solid" data-copy="${esc(val)}">복사</button></div>`;
+  const call = (name, sub, num, tel, blue) => `<div class="calltile"><div style="min-width:0"><b>${name}</b><div class="muted">${sub}</div></div><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-copy="${tel}">복사</button><a class="tel ${blue?'blue':''}" href="tel:${tel}">📞 ${num}</a></div></div>`;
   const hotel = h => `<div class="card">
-    <h3>🏨 ${esc(h.ko)}</h3>
-    <div class="muted">${esc(h.nights)}</div>
-    <div style="font-weight:700;margin-top:6px">${esc(h.ja)}</div>
-    <div>${esc(h.addr)}</div>
-    <div class="muted">${esc(h.room)}</div>
-    <div class="row" style="margin-top:8px">
-      <button class="btn sm" data-copy="${esc(h.ja)}">이름 복사</button>
-      <button class="btn sm" data-copy="${esc(h.addr)}">주소 복사</button>
-      <a class="btn sm" href="${mapUrl(h.ja)}" target="_blank" rel="noopener">📍 지도</a>
-    </div></div>`;
-  const call = (name, sub, num, tel, blue) => `<div class="calltile"><div><b>${name}</b><div class="muted">${sub}</div></div><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-copy="${tel}">복사</button><a class="tel ${blue?'blue':''}" href="tel:${tel}">📞 ${num}</a></div></div>`;
-  return `
+    <h3>🏨 ${esc(h.ko)}</h3><div class="muted">${esc(h.nights)}</div>
+    ${copyRow('일본어 이름', h.ja)}${copyRow('주소', h.addr)}${h.pickup?copyRow('차량 승하차', h.pickup):''}
+    <div class="muted" style="margin-top:6px">${esc(h.room)}</div>
+    <div class="row" style="margin-top:8px">${mapBtns({map:h.ja})}</div></div>`;
+  return CHECK_CATS.map(([c,t])=>sec(c,t)).join('') +
+  `<button class="btn" id="ckReset" style="width:100%;justify-content:center;margin-bottom:12px">지운 기본 항목 다시 불러오기</button>
   <div class="card">
-    <h3>✈️ 아시아나항공 예약번호</h3>
-    <div class="row" style="justify-content:space-between"><span class="code">DWB4XH</span><button class="btn solid" data-copy="DWB4XH">복사</button></div>
+    <h3>✈️ 아시아나 예약번호</h3>
+    ${P.flights.length ? P.flights.map(f=>copyRow(f.name, f.code)).join('') : '<div class="muted">🔒 예약번호는 공개 링크에서 뺐습니다. 가족 단톡방에 올린 사진을 확인하세요.</div>'}
     <div class="muted" style="margin-top:6px">가는 편 OZ1163 · 12/3 인천T2 11:55 → 고베T2 14:00<br>오는 편 OZ1153 · 12/6 고베T2 15:00 → 인천T2 17:00</div>
   </div>
   ${hotel(HOTEL_KOBE)}${hotel(HOTEL_OSAKA)}
   <div class="card">
-    <h3>🚨 일본 긴급전화</h3>
-    ${call('구급차 · 화재','救急車 / 火事 — 무료','119','119')}
-    ${call('경찰','警察 — 무료','110','110')}
-  </div>
-  <div class="card">
-    <h3>🇰🇷 영사 · 항공사</h3>
-    ${call('주오사카 대한민국 총영사관','대표 (업무시간) · 大阪市中央区西心斎橋2-3-4','06-4256-2345','+81-6-4256-2345',1)}
-    ${call('영사콜센터 (24시간)','해외 사건·사고 · 통역 지원','+82-2-3210-0404','+82-2-3210-0404',1)}
-    ${call('아시아나 고객센터 (한국)','한국에서 걸 때','1588-8000','1588-8000',1)}
-    ${call('아시아나 고객센터 (해외)','일본에서 걸 때','+82-2-2669-8000','+82-2-2669-8000',1)}
-    <div class="muted" style="margin-top:6px">※ 총영사관 번호는 출발 전 외교부 해외안전여행 사이트에서 한 번 더 확인하세요.</div>
+    <h3>🛡️ AXA 해외여행보험 (고급형 Deluxe)</h3>
+    <div class="muted">총 139,570원 결제 완료 · 2026.12.03 00:00 ~ 12.06 23:59</div>
+    ${P.insured.length ? P.insured.map(p=>copyRow(p.name + (p.birth?' ('+p.birth+')':''), p.no)).join('') : '<div class="muted" style="margin-top:6px">🔒 가입번호·이름은 공개 링크에서 뺐습니다. AXA 가입확인서 사진을 확인하세요.</div>'}
+    <div class="sec-title" style="margin-top:12px">주요 보장</div>
+    <ul class="clean">
+      <li>해외 상해·질병 의료비 <b>각 7,000만 원</b></li>
+      <li>휴대품 도난 <b>100만 원</b> (1품목 20만 원 한도 · 자기부담금 1만 원 · 단순 분실 제외 · <b>Police Report 필수</b>)</li>
+      <li>항공기 4시간 / 수하물 6시간 이상 지연 <b>20만 원</b></li>
+    </ul>
   </div>
   <div class="card" style="border:3px solid var(--warn)">
-    <h3>🏥 어르신 병원 방문 시 행동 요령</h3>
+    <h3>📑 보험 청구 필수 서류</h3>
     <ul class="clean">
-      <li><b>일본 건강보험 없음 → 진료비 전액 선결제</b> (현금·카드 준비)</li>
-      <li>먼저 여행자보험 <b>긴급지원센터에 전화</b> → 가까운 병원·통역 안내 받기</li>
-      <li>꼭 챙길 서류: <b>영수증(領収書)</b>, <b>진단서(診断書)</b>, 진료비 명세서, 약 처방전</li>
-      <li>귀국 후 서류 사진과 함께 <b>보험사에 청구</b></li>
-      <li>복용 중인 약 이름(성분명) 메모를 여권과 함께 보관</li>
-      <li>위급하면 바로 <b>119</b> (구급차 무료)</li>
+      <li><b>병원:</b> 영수증(領収書) · 진료비 세부내역서 · 진단서(診断書)</li>
+      <li><b>도난:</b> 경찰서 Police Report (분실 신고 아님 — "도난" 명시)</li>
+      <li><b>지연:</b> 항공사 지연확인서 · 식사·숙박 등 실비 영수증</li>
+      <li>일본 건강보험 없음 → 병원비는 <b>먼저 결제</b> 후 귀국해서 청구</li>
     </ul>
-    <button class="btn solid" style="width:100%;margin-top:10px" data-card="h0">🗣️ 병원 접수용 일본어 카드</button>
+    <button class="btn solid" style="width:100%;margin-top:10px;justify-content:center" data-cardid="r13">🔊 병원·약국용 일본어 카드 (영수증·진단서)</button>
+  </div>
+  <div class="card">
+    <h3>📞 바로 전화</h3>
+    ${call('AXA 고객센터','한국 번호','1670-3796','1670-3796',1)}
+    ${call('AXA 24시간 우리말 지원','해외에서 · 로밍폰 수신자부담 요금 주의','+82-2-360-2519','+82-2-360-2519',1)}
+    ${call('일본 구급차 · 화재','救急車 / 火事 — 무료','119','119')}
+    ${call('일본 경찰','警察 — 무료','110','110')}
+    ${call('아시아나항공','한국 1588-8000 / 해외 +82-2-2669-8000','1588-8000','1588-8000',1)}
+    ${call('영사콜센터 (24시간)','해외 사건·사고 · 통역','+82-2-3210-0404','+82-2-3210-0404',1)}
+    <div class="muted" style="margin-top:6px">전화 버튼이 안 되면 복사해서 전화 앱에 붙여 넣으세요.</div>
   </div>
   <div class="muted" style="text-align:center;margin:16px 0">모든 기록은 이 휴대폰에만 저장됩니다 (오프라인 작동)</div>`;
 }
-const HOSP = [{a:'h0',k:'병원 접수', ja:'韓国からの旅行者です。\n日本の健康保険はありません。\n\n海外旅行保険に入っています。\n\n領収書と診断書を\nお願いします。', ko:'한국에서 온 여행자입니다. 일본 건강보험은 없습니다. 해외여행보험에 가입되어 있습니다. 영수증과 진단서를 부탁드립니다.'}];
 
 /* =========================================================
    9. 렌더 & 이벤트
    ========================================================= */
-const RENDER = {sched:renderSched, talk:renderTalk, money:renderMoney, check:renderCheck, sos:renderSos};
+const RENDER = {sched:renderSched, food:renderFood, talk:renderTalk, money:renderMoney, check:renderCheck};
 function render(keepScroll){
   const y = window.scrollY;
   document.documentElement.classList.toggle('big', !!S.big);
@@ -601,33 +851,39 @@ function render(keepScroll){
   $('#fontBtn').textContent = S.big ? '가 보통글씨' : '가 큰글씨';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab===S.tab));
   $('#app').innerHTML = RENDER[S.tab]();
-  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  document.querySelectorAll('.memo').forEach(autoGrow);
+  window.scrollTo(0, keepScroll ? y : 0);
 }
+function autoGrow(t){ t.style.height = 'auto'; t.style.height = Math.max(44, t.scrollHeight + 4) + 'px'; }
 $('#fontBtn').onclick = () => { S.big = !S.big; save(); render(true); };
 $('#nav').onclick = e => { const b = e.target.closest('button'); if(!b) return; S.tab = b.dataset.tab; save(); render(); };
+function keepForm(fn){ const a = $('#eAmt')?.value || '', m = $('#eMemo')?.value || ''; fn(); if ($('#eAmt')){ $('#eAmt').value = a; $('#eMemo').value = m; } }
 
 $('#app').addEventListener('click', e => {
-  const t = e.target.closest('[data-day],[data-w],[data-done],[data-d3],[data-card],[data-copy],[data-qy],[data-ecur],[data-ecat],[data-epay],[data-edel],[data-cdel],[data-cadd],[data-chk-txt],#eAdd,#tfBtn,#ckReset');
+  const t = e.target.closest('[data-day],[data-opt],[data-done],[data-ftab],[data-drink],[data-card],[data-cardid],[data-copy],[data-qy],[data-tfm],[data-ecur],[data-ecat],[data-epay],[data-edel],[data-cdel],[data-cadd],#eAdd,#ckReset');
   if (!t) return;
   const ds = t.dataset;
   if (ds.day!=null){ S.day = +ds.day; save(); render(); return; }
-  if (ds.w){ S.weather[DAYS[S.day].id] = ds.w; save(); render(true); return; }
+  if (ds.opt){ S.opt[ds.opt] = ds.v; save(); render(true); return; }
   if (ds.done){ S.done[ds.done] = !S.done[ds.done]; save(); render(true); return; }
-  if (ds.d3){ S.d3opt = ds.d3; save(); render(true); return; }
-  if (ds.card){ const src = {t:TAXI, c:TALK, h:HOSP}[ds.card[0]]; const c = src[+ds.card.slice(1)]; openCard(c, c.k); return; }
+  if (ds.ftab){ S.foodTab = ds.ftab; save(); render(true); return; }
+  if (ds.drink){ const [g,i] = ds.drink.split(':'); const x = DRINKS[g][+i]; openCard({a:x.a, k:x.ko, ja:x.ja, pr:x.pr, ko:x.kor}); return; }
+  if (ds.card!=null){ openCard(CARDS[+ds.card]); return; }
+  if (ds.cardid){ const c = CARDS.find(x=>x.a===ds.cardid); if (c) openCard(c); return; }
   if (ds.copy!=null){ copy(ds.copy); return; }
   if (ds.qy){ calcYen = ds.qy; render(true); return; }
+  if (ds.tfm){ tfMode = ds.tfm; render(true); return; }
   if (ds.ecur){ expCur = ds.ecur; keepForm(()=>render(true)); return; }
   if (ds.ecat){ expCat = ds.ecat; keepForm(()=>render(true)); return; }
   if (ds.epay){ expPay = ds.epay; keepForm(()=>render(true)); return; }
   if (ds.edel){ if (arm(t)){ S.expenses = S.expenses.filter(x=>String(x.id)!==ds.edel); save(); render(true); } return; }
   if (ds.cdel){ if (arm(t)){ S.checkItems = S.checkItems.filter(x=>x.id!==ds.cdel); delete S.checked[ds.cdel]; save(); render(true); } return; }
-  if (ds.cadd){ const inp = $('#add-'+ds.cadd); const v = inp.value.trim(); if(!v) return; S.checkItems.push({id:'u'+Date.now(), cat:ds.cadd, text:v}); save(); render(true); return; }
-  if (ds.chkTxt){ S.checked[ds.chkTxt] = !S.checked[ds.chkTxt]; save(); render(true); return; }
-  if (t.id==='tfBtn'){ tfPrice = $('#tfPrice').value; $('#tfOut').innerHTML = tfHtml() || '<div class="muted">금액을 입력하세요.</div>'; return; }
+  if (ds.cadd){ const v = $('#add-'+ds.cadd).value.trim(); if(!v) return; S.checkItems.push({id:'u'+Date.now(), cat:ds.cadd, text:v}); save(); render(true); return; }
   if (t.id==='ckReset'){
     DEFAULT_CHECK.forEach(d=>{ if(!S.checkItems.some(x=>x.id===d.id)) S.checkItems.push({...d}); });
-    S.checkItems.sort((a,b)=> (a.id[0]==='u') - (b.id[0]==='u')); save(); render(true); return;
+    const order = id => DEFAULT_CHECK.findIndex(d=>d.id===id);
+    S.checkItems.sort((a,b)=>{ const x=order(a.id), y=order(b.id); return (x<0?999:x)-(y<0?999:y); });
+    save(); render(true); toast('기본 항목을 불러왔어요'); return;
   }
   if (t.id==='eAdd'){
     const amt = numVal($('#eAmt').value);
@@ -638,52 +894,38 @@ $('#app').addEventListener('click', e => {
     save(); render(true); toast('지출 추가 ✓'); return;
   }
 });
-// 삭제 버튼: 첫 탭은 '삭제?'로 바뀌고, 3초 안에 한 번 더 누르면 삭제
-function arm(t){
-  if (t.dataset.armed === '1') return true;
-  t.dataset.armed = '1'; const old = t.textContent; t.textContent = '삭제?'; t.classList.add('armed');
-  setTimeout(()=>{ if (t.isConnected){ t.dataset.armed=''; t.textContent = old; t.classList.remove('armed'); } }, 3000);
-  return false;
-}
-// 지출 입력값 유지하며 재렌더
-function keepForm(fn){
-  const a = $('#eAmt')?.value || '', m = $('#eMemo')?.value || '';
-  fn(); if ($('#eAmt')) { $('#eAmt').value = a; $('#eMemo').value = m; }
-}
 $('#app').addEventListener('change', e => {
   if (e.target.dataset.chk){ S.checked[e.target.dataset.chk] = e.target.checked; save(); render(true); }
 });
 $('#app').addEventListener('keydown', e => {
-  if (e.key==='Enter' && e.target.id && e.target.id.startsWith('add-')){ document.querySelector(`[data-cadd="${e.target.id.slice(4)}"]`).click(); }
+  if (e.key==='Enter' && e.target.id && e.target.id.startsWith('add-')) document.querySelector(`[data-cadd="${e.target.id.slice(4)}"]`).click();
 });
+let memoTimer;
 $('#app').addEventListener('input', e => {
-  const id = e.target.id;
-  if (id==='cYen'){ calcYen = e.target.value; $('#cYenOut').textContent = calcYen ? won(toKRW(numVal(calcYen))) : '—'; }
-  if (id==='cWon'){ calcWon = e.target.value; $('#cWonOut').textContent = calcWon ? yen(numVal(calcWon)*100/S.rate) : '—'; }
-  if (id==='tfPrice'){ tfPrice = e.target.value; }
-  if (id==='rate'){ const r = numVal(e.target.value); if (r>0){ S.rate = r; save();
+  const t = e.target, id = t.id;
+  if (t.dataset.memo){ autoGrow(t); S.memo[t.dataset.memo] = t.value; clearTimeout(memoTimer); memoTimer = setTimeout(save, 300); return; }
+  if (id==='cYen'){ calcYen = t.value; $('#cYenOut').textContent = calcYen ? won(toKRW(numVal(calcYen))) : '—'; }
+  if (id==='cWon'){ calcWon = t.value; $('#cWonOut').textContent = calcWon ? yen(numVal(calcWon)*100/S.rate) : '—'; }
+  if (id==='tfPrice'){ tfPrice = t.value; $('#tfOut').innerHTML = tfHtml(); }
+  if (id==='rate'){ const r = numVal(t.value); if (r>0){ S.rate = r; save();
       $('#cYenOut').textContent = calcYen ? won(toKRW(numVal(calcYen))) : '—';
       $('#cWonOut').textContent = calcWon ? yen(numVal(calcWon)*100/S.rate) : '—'; } }
-  if (id==='budget'){ const b = numVal(e.target.value); S.budget = b; save(); }
+  if (id==='budget'){ S.budget = numVal(t.value); save(); }
 });
-// 환율·예산은 입력을 마치면 전체 갱신
 $('#app').addEventListener('focusout', e => {
+  if (e.target.dataset.memo) save();
   if (e.target.id==='rate' || e.target.id==='budget') render(true);
 });
+window.addEventListener('pagehide', save);
 
-/* 온라인/오프라인 표시 */
 function net(){ $('#offline').hidden = navigator.onLine; }
 window.addEventListener('online', net); window.addEventListener('offline', net); net();
-
-/* 서비스워커 (https/localhost에서만) */
 if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-
-/* 여행 당일이면 해당 날짜 탭 자동 선택 */
 (function autoDay(){ try{
   const now = new Date(); if (now.getFullYear()===2026 && now.getMonth()===11){
-    const i = now.getDate() - 3; if (i>=0 && i<4 && !sessionStorage.getItem('dayPicked')){ S.day = i; sessionStorage.setItem('dayPicked','1'); }
+    const i = now.getDate() - 3; if (i>=0 && i<4 && !sessionStorage.getItem('dayPicked')){ S.day = i; S.tab = 'sched'; sessionStorage.setItem('dayPicked','1'); }
   } }catch(e){}
 })();
 render();
