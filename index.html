@@ -72,6 +72,26 @@ ul.clean{margin:6px 0 0;padding-left:1.1em}
 .jcard .ja,.jcard .pr{font-size:.8rem;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jcard .ja{color:var(--sub)} .jcard .pr{color:var(--brand);word-break:keep-all}
 .jcard .wtag{display:inline-block;background:var(--warn);color:#fff;border-radius:6px;font-size:.72rem;padding:0 6px;margin-top:4px;font-weight:800}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wbtn{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 6px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;min-width:0;text-align:center}
+.wbtn b{font-size:.92rem;color:var(--brand);word-break:keep-all}
+.wbtn .wja{font-size:.95rem;font-weight:800;font-family:'Hiragino Sans','Noto Sans JP',sans-serif;word-break:break-all}
+.wbtn .wpr{font-size:.75rem;color:var(--sub);word-break:keep-all}
+.dlab{font-weight:900;font-size:.9rem;margin:12px 0 6px;padding:4px 10px;border-radius:8px;display:inline-block}
+.dlab.me{background:var(--chip);color:var(--brand)} .dlab.they{background:#fff1dc;color:#8a4b00} .dlab.re{background:#e7f6ec;color:var(--ok)}
+.ln{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;margin-bottom:6px;border:2px solid #c9d6f2;background:#fff}
+.ln.they{border-color:#f0d3a6;background:#fffaf2}
+.lt{flex:1;min-width:0}
+.lja{font-size:1.12rem;font-weight:800;line-height:1.35;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:break-word}
+.lpr{color:var(--brand);font-weight:700;font-size:.88rem;word-break:keep-all}
+.ln.they .lpr{color:#8a4b00}
+.lko{color:var(--sub);font-size:.85rem}
+.chip2{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:0 6px;margin-bottom:2px;background:#8a4b00;color:#fff}
+.chip2.re{background:var(--ok)}
+.lbtns{display:flex;flex-direction:column;gap:6px}
+.pbtn{min-width:52px;min-height:44px;border-radius:12px;border:2px solid var(--brand);background:#fff;font-size:1.1rem;font-weight:800;color:var(--brand)}
+.pbtn.big{font-size:.8rem}
+.ln.they .pbtn{border-color:#8a4b00;color:#8a4b00}
 .sec-title{font-size:1.05rem;font-weight:800;margin:18px 0 8px}
 label.f{display:block;font-weight:700;font-size:.88rem;margin:8px 0 4px}
 input.in,select.in{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;background:#fff;font-size:1rem}
@@ -172,7 +192,7 @@ const PRIVATE = {"flights": [{"name": "이현민", "code": "DWB4XH"}, {"name": "
 const KEY = 'healing-trip-2026-v2';
 const OLD_KEY = 'hyodo-trip-2026-v1';
 const DEFAULT_CHECK = [
-  {id:'p1', cat:'d1', text:'대형 밴 예약 확정 (2일차 고베→오사카 · 4일차 호텔→고베공항)'},
+  {id:'p1', cat:'d1', text:'대형 밴 3구간 사전 예약 확정 (1일차 공항→고베 숙소 · 2일차 고베→오사카 · 4일차 호텔→고베공항)'},
   {id:'p2', cat:'d1', text:'예약번호(DWB4XH / FPUT82) 사진첩 저장'},
   {id:'p3', cat:'d1', text:'AXA 보험 가입확인서 사진첩 저장'},
   {id:'p4', cat:'d1', text:'Visit Japan Web QR 4인 사진첩 저장'},
@@ -194,7 +214,7 @@ const defaults = () => ({
   big:false, tab:'sched', day:0, foodTab:'kobe',
   opt:{d1night:'A', d2am:'A', d2back:'A', d3:'A'},
   done:{}, memo:{},
-  rate:844.37, budget:2100000,
+  rate:844.37, budget:2200000,
   expenses:[],
   checkItems: DEFAULT_CHECK.map(x=>({...x})),
   checked:{}
@@ -211,6 +231,9 @@ function migrate(){
       expenses:(o.expenses||[]).map(e=>({...e, cat:cat[e.cat]||e.cat, pay:e.pay==='트래블카드'?'트래블월렛':e.pay})) };
   }catch(e){ return {}; }
 }
+if (S.budget === 2100000) S.budget = 2200000;
+// 기본 체크 항목 문구는 항상 최신으로 (체크 여부는 유지)
+S.checkItems.forEach(x => { const d = DEFAULT_CHECK.find(d => d.id === x.id); if (d){ x.text = d.text; x.warn = d.warn; } });
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* =========================================================
@@ -234,7 +257,7 @@ const DAYS = [
  { id:'d1', tab:'1일 12/3', date:'12월 3일 (목)', title:'인천 → 고베', items:[
    {id:'d1a', time:'08:55~09:10', title:'인천공항 T2 도착 · 수속', desc:'카운터에서 4인 좌석 병합 요청\n만 70세 이상 우대출구(1D·2A) 4인 전원 통과\n예약번호는 [체크·보험] 탭에서 복사', map:'인천국제공항 제2여객터미널'},
    {id:'d1b', time:'11:55 → 14:00', title:'OZ1163 인천 T2 → 고베공항 T2 (UKB)', desc:'아시아나항공', map:'神戸空港 第2ターミナル'},
-   {id:'d1c', time:'14:30', title:'일반 택시 2대 분승 → 고베 숙소', cost:'약 9,000엔', desc:'2인씩 탑승 · [택시·회화] 탭 "고베 숙소" 카드 보여주기', map:HOTEL_KOBE.ja},
+   {id:'d1c', time:'14:30', title:'사전 예약 대형 밴 1대 → 고베 숙소 (15~20분)', cost:'약 18,000~22,000엔', desc:'알파드 / 하이에이스 · 4인 + 짐 한 번에\n기사님께 [택시·회화] 탭 "고베 숙소" 카드 보여주기', map:HOTEL_KOBE.ja},
    {id:'d1d', time:'15:00~16:00', title:'체크인 · 안마의자 휴식', desc:HOTEL_KOBE.ko+'\n'+HOTEL_KOBE.room, map:HOTEL_KOBE.ja},
    {id:'d1e', time:'17:30', title:'다이마루 백화점 9층 저녁', cost:'4인 약 10,800~14,000엔', desc:'완전 실내 · 엘리베이터 · 생선·튀김·장어 정식', map:'大丸神戸店'},
    {id:'d1f', time:'19:00', title:'고베항 야경', opt:{key:'d1night', A:'💪 체력 양호', B:'🚶 가벼운 산책',
@@ -425,7 +448,7 @@ const CARDS = [
 },
 {
 "a": "n0",
-"g": "more",
+"g": "food2",
 "k": "👍 추천 메뉴",
 "ja": "おすすめは\n何ですか。",
 "ko": "추천 메뉴는 무엇인가요?",
@@ -433,7 +456,7 @@ const CARDS = [
 },
 {
 "a": "n1",
-"g": "more",
+"g": "food2",
 "k": "🍽️ 앞접시 4개",
 "ja": "取り皿を\n4つください。",
 "ko": "앞접시 4개 주세요.",
@@ -441,7 +464,7 @@ const CARDS = [
 },
 {
 "a": "n3",
-"g": "more",
+"g": "food2",
 "k": "🥢 부드러운 음식",
 "ja": "高齢の家族が食べやすい、\nやわらかい料理は\nありますか。",
 "ko": "어르신이 드시기 편한 부드러운 음식이 있나요?",
@@ -449,7 +472,7 @@ const CARDS = [
 },
 {
 "a": "n4",
-"g": "more",
+"g": "food2",
 "k": "💳 계산 · 카드 결제",
 "ja": "お会計を\nお願いします。\n\nカードで払えますか。",
 "ko": "계산해 주세요. 카드로 결제되나요?",
@@ -457,7 +480,7 @@ const CARDS = [
 },
 {
 "a": "n5",
-"g": "more",
+"g": "hotel",
 "k": "🧳 짐 맡기기",
 "ja": "荷物を\n預かって\nいただけますか。",
 "ko": "짐을 맡아 주실 수 있나요?",
@@ -465,7 +488,7 @@ const CARDS = [
 },
 {
 "a": "n6",
-"g": "more",
+"g": "hotel",
 "k": "🛗 엘리베이터 위치",
 "ja": "エレベーターは\nどこにありますか。",
 "ko": "엘리베이터는 어디인가요?",
@@ -473,7 +496,7 @@ const CARDS = [
 },
 {
 "a": "n7",
-"g": "more",
+"g": "hotel",
 "k": "🚖 택시 타는 곳",
 "ja": "タクシー乗り場は\nどこですか。",
 "ko": "택시 타는 곳은 어디인가요?",
@@ -481,7 +504,7 @@ const CARDS = [
 },
 {
 "a": "n8",
-"g": "more",
+"g": "hotel",
 "k": "🧳 트렁크에 짐",
 "ja": "トランクに\n荷物を入れても\nいいですか。",
 "ko": "트렁크에 짐을 넣어도 될까요?",
@@ -489,7 +512,7 @@ const CARDS = [
 },
 {
 "a": "n9",
-"g": "more",
+"g": "hotel",
 "k": "✋ 여기서 세워 주세요",
 "ja": "ここで\n止めてください。",
 "ko": "여기서 세워 주세요.",
@@ -497,7 +520,7 @@ const CARDS = [
 },
 {
 "a": "n10",
-"g": "more",
+"g": "food2",
 "k": "📸 사진 부탁",
 "ja": "写真を\n撮っていただけますか。\n\n4人全員で\nお願いします。",
 "ko": "사진 좀 찍어 주실 수 있나요? 4명 다 나오게 부탁드립니다.",
@@ -505,7 +528,7 @@ const CARDS = [
 },
 {
 "a": "n11",
-"g": "more",
+"g": "food2",
 "k": "🎁 선물 포장",
 "ja": "プレゼント用に\n包んで\nいただけますか。",
 "ko": "선물용으로 포장해 주실 수 있나요?",
@@ -513,7 +536,7 @@ const CARDS = [
 },
 {
 "a": "n12",
-"g": "more",
+"g": "help",
 "k": "😣 몸이 안 좋아요",
 "ja": "気分が悪いです。\n\n少し休める場所は\nありますか。",
 "ko": "몸이 안 좋아요. 잠시 쉴 수 있는 곳이 있나요?",
@@ -521,7 +544,7 @@ const CARDS = [
 },
 {
 "a": "n13",
-"g": "more",
+"g": "help",
 "k": "💊 근처 약국",
 "ja": "近くに\n薬局は\nありますか。",
 "ko": "근처에 약국이 있나요?",
@@ -529,7 +552,7 @@ const CARDS = [
 },
 {
 "a": "n14",
-"g": "more",
+"g": "help",
 "k": "🆘 가족을 잃어버렸어요",
 "ja": "家族と\nはぐれました。\n\n助けてください。",
 "ko": "가족과 떨어졌어요. 도와주세요.",
@@ -537,7 +560,7 @@ const CARDS = [
 },
 {
 "a": "c4",
-"g": "more",
+"g": "hotel",
 "k": "🚻 화장실 위치",
 "ja": "トイレは\nどこですか。",
 "ko": "화장실이 어디인가요?",
@@ -550,9 +573,395 @@ const CARDS = [
 "ja": "日本語が苦手です。\nゆっくり話して\nください。",
 "ko": "일본어가 서툴러요. 천천히 말씀해 주세요.",
 "pr": "니혼고가 니가테데스. 윳쿠리 하나시테 쿠다사이."
+},
+{
+"a": "p0",
+"g": "hotel",
+"k": "🏨 체크인",
+"ja": "チェックインを\nお願いします。\n予約しています。",
+"ko": "체크인 부탁합니다. 예약했습니다.",
+"pr": "첵쿠인오 오네가이시마스. 요야쿠시테 이마스."
+},
+{
+"a": "p1",
+"g": "hotel",
+"k": "🏨 체크아웃",
+"ja": "チェックアウトを\nお願いします。",
+"ko": "체크아웃 부탁합니다.",
+"pr": "첵쿠아우토오 오네가이시마스."
+},
+{
+"a": "p2",
+"g": "hotel",
+"k": "🚕 택시 불러 주세요",
+"ja": "タクシーを\n呼んでいただけますか。",
+"ko": "택시를 불러 주실 수 있나요?",
+"pr": "타쿠시오 욘데 이타다케마스카."
+},
+{
+"a": "p3",
+"g": "hotel",
+"k": "🗺️ 여기 가고 싶어요",
+"ja": "ここに\n行きたいです。",
+"ko": "여기에 가고 싶어요. (지도를 함께 보여 주세요)",
+"pr": "코코니 이키타이데스."
+},
+{
+"a": "p4",
+"g": "hotel",
+"k": "🚉 가장 가까운 역",
+"ja": "一番近い駅は\nどこですか。",
+"ko": "가장 가까운 역은 어디인가요?",
+"pr": "이치반 치카이 에키와 도코데스카."
+},
+{
+"a": "p12",
+"g": "hotel",
+"k": "🛏️ 담요 한 장 더",
+"ja": "部屋が寒いです。\n毛布をもう一枚\nいただけますか。",
+"ko": "방이 추워요. 담요 한 장 더 주실 수 있나요?",
+"pr": "헤야가 사무이데스. 모후오 모 이치마이 이타다케마스카."
+},
+{
+"a": "p13",
+"g": "hotel",
+"k": "☂️ 우산 빌리기",
+"ja": "傘を\n貸していただけますか。",
+"ko": "우산을 빌려주실 수 있나요?",
+"pr": "카사오 카시테 이타다케마스카."
+},
+{
+"a": "p14",
+"g": "hotel",
+"k": "♨️ 온천 몇 시까지",
+"ja": "温泉は\n何時までですか。",
+"ko": "온천은 몇 시까지인가요?",
+"pr": "온센와 난지마데데스카."
+},
+{
+"a": "p5",
+"g": "food2",
+"k": "📖 한국어 메뉴",
+"ja": "韓国語の\nメニューは\nありますか。",
+"ko": "한국어 메뉴가 있나요?",
+"pr": "칸코쿠고노 메뉴와 아리마스카."
+},
+{
+"a": "p6",
+"g": "food2",
+"k": "🍚 양 적게",
+"ja": "量を\n少なめに\nできますか。",
+"ko": "양을 적게 해 주실 수 있나요?",
+"pr": "료오 스쿠나메니 데키마스카."
+},
+{
+"a": "p7",
+"g": "food2",
+"k": "👉 이거 주세요",
+"ja": "これを\nください。",
+"ko": "이거 주세요.",
+"pr": "코레오 쿠다사이."
+},
+{
+"a": "p8",
+"g": "food2",
+"k": "💴 이거 얼마예요?",
+"ja": "これは\nいくらですか。",
+"ko": "이건 얼마예요?",
+"pr": "코레와 이쿠라데스카."
+},
+{
+"a": "p9",
+"g": "food2",
+"k": "🛍️ 봉투 주세요",
+"ja": "袋を\nください。",
+"ko": "봉투 주세요.",
+"pr": "후쿠로오 쿠다사이."
+},
+{
+"a": "p10",
+"g": "more",
+"k": "⏳ 잠시만요",
+"ja": "少し\n待ってください。",
+"ko": "잠시만 기다려 주세요.",
+"pr": "스코시 맛테 쿠다사이."
+},
+{
+"a": "p11",
+"g": "more",
+"k": "🙆 괜찮아요, 감사합니다",
+"ja": "大丈夫です。\nありがとうございます。",
+"ko": "괜찮아요. 감사합니다.",
+"pr": "다이죠부데스. 아리가토 고자이마스."
+},
+{
+"a": "p15",
+"g": "help",
+"k": "🚑 구급차 불러 주세요",
+"ja": "救急車を\n呼んでください！",
+"ko": "구급차를 불러 주세요!",
+"pr": "큐큐샤오 욘데 쿠다사이!"
+},
+{
+"a": "p16",
+"g": "help",
+"k": "🏥 병원에 가고 싶어요",
+"ja": "具合が悪いので、\n病院に\n行きたいです。",
+"ko": "몸이 안 좋아서 병원에 가고 싶어요.",
+"pr": "구아이가 와루이노데, 뵤인니 이키타이데스."
+},
+{
+"a": "p17",
+"g": "help",
+"k": "🤕 여기가 아파요",
+"ja": "ここが\n痛いです。",
+"ko": "여기가 아파요. (아픈 곳을 가리키세요)",
+"pr": "코코가 이타이데스."
 }
 ];
-const TALK_GROUPS = [['taxi','🚕 택시 (필수)'],['must','💬 필수 회화'],['more','➕ 더 많은 회화']];
+const TALK_GROUPS = [['taxi','🚕 택시 (필수)'],['must','💬 필수 회화'],['food2','🍽️ 식당 · 쇼핑'],['hotel','🏨 호텔 · 길찾기'],['help','🆘 몸이 아플 때 · 도움'],['more','➕ 그 밖의 회화']];
+const WORDS = [
+{
+"a": "w0",
+"k": "네",
+"ja": "はい",
+"pr": "하이"
+},
+{
+"a": "w1",
+"k": "아니요",
+"ja": "いいえ",
+"pr": "이이에"
+},
+{
+"a": "w2",
+"k": "감사합니다",
+"ja": "ありがとうございます",
+"pr": "아리가토 고자이마스"
+},
+{
+"a": "w3",
+"k": "저기요·실례합니다",
+"ja": "すみません",
+"pr": "스미마셍"
+},
+{
+"a": "w4",
+"k": "부탁합니다",
+"ja": "お願いします",
+"pr": "오네가이시마스"
+},
+{
+"a": "w5",
+"k": "괜찮아요",
+"ja": "大丈夫です",
+"pr": "다이죠부데스"
+},
+{
+"a": "w6",
+"k": "맛있어요",
+"ja": "おいしいです",
+"pr": "오이시이데스"
+},
+{
+"a": "w7",
+"k": "얼마예요?",
+"ja": "いくらですか",
+"pr": "이쿠라데스카"
+},
+{
+"a": "w8",
+"k": "물",
+"ja": "お水",
+"pr": "오미즈"
+},
+{
+"a": "w9",
+"k": "차",
+"ja": "お茶",
+"pr": "오차"
+},
+{
+"a": "w10",
+"k": "맥주",
+"ja": "ビール",
+"pr": "비루"
+},
+{
+"a": "w11",
+"k": "화장실",
+"ja": "トイレ",
+"pr": "토이레"
+},
+{
+"a": "w12",
+"k": "엘리베이터",
+"ja": "エレベーター",
+"pr": "에레베타"
+},
+{
+"a": "w13",
+"k": "출구",
+"ja": "出口",
+"pr": "데구치"
+},
+{
+"a": "w14",
+"k": "입구",
+"ja": "入口",
+"pr": "이리구치"
+},
+{
+"a": "w15",
+"k": "역",
+"ja": "駅",
+"pr": "에키"
+},
+{
+"a": "w16",
+"k": "오른쪽",
+"ja": "右です",
+"pr": "미기데스"
+},
+{
+"a": "w17",
+"k": "왼쪽",
+"ja": "左",
+"pr": "히다리"
+},
+{
+"a": "w18",
+"k": "똑바로",
+"ja": "まっすぐ",
+"pr": "맛스구"
+},
+{
+"a": "w19",
+"k": "여기",
+"ja": "ここ",
+"pr": "코코"
+},
+{
+"a": "w20",
+"k": "공항",
+"ja": "空港です",
+"pr": "쿠코데스"
+},
+{
+"a": "w21",
+"k": "호텔",
+"ja": "ホテル",
+"pr": "호테루"
+},
+{
+"a": "w22",
+"k": "예약",
+"ja": "予約",
+"pr": "요야쿠"
+},
+{
+"a": "w23",
+"k": "영수증",
+"ja": "領収書",
+"pr": "료슈쇼"
+},
+{
+"a": "w24",
+"k": "카드",
+"ja": "カード",
+"pr": "카도"
+},
+{
+"a": "w25",
+"k": "현금",
+"ja": "現金",
+"pr": "겐킨"
+},
+{
+"a": "w26",
+"k": "면세",
+"ja": "免税",
+"pr": "멘제이"
+},
+{
+"a": "w27",
+"k": "봉투",
+"ja": "袋",
+"pr": "후쿠로"
+},
+{
+"a": "w28",
+"k": "우산",
+"ja": "傘",
+"pr": "카사"
+},
+{
+"a": "w29",
+"k": "휠체어",
+"ja": "車椅子",
+"pr": "쿠루마이스"
+},
+{
+"a": "w30",
+"k": "약",
+"ja": "薬",
+"pr": "쿠스리"
+},
+{
+"a": "w31",
+"k": "약국",
+"ja": "薬局",
+"pr": "얏쿄쿠"
+},
+{
+"a": "w32",
+"k": "병원",
+"ja": "病院",
+"pr": "뵤인"
+},
+{
+"a": "w33",
+"k": "아파요",
+"ja": "痛いです",
+"pr": "이타이데스"
+},
+{
+"a": "w34",
+"k": "추워요",
+"ja": "寒いです",
+"pr": "사무이데스"
+},
+{
+"a": "w35",
+"k": "따뜻한",
+"ja": "温かい",
+"pr": "아타타카이"
+},
+{
+"a": "w36",
+"k": "차가운",
+"ja": "冷たい",
+"pr": "츠메타이"
+},
+{
+"a": "w37",
+"k": "천천히",
+"ja": "ゆっくり",
+"pr": "윳쿠리"
+},
+{
+"a": "w38",
+"k": "한 번 더",
+"ja": "もう一度",
+"pr": "모 이치도"
+},
+{
+"a": "w39",
+"k": "도와주세요",
+"ja": "助けてください",
+"pr": "타스케테 쿠다사이"
+}
+];
 
 /* =========================================================
    3. 유틸
@@ -651,7 +1060,8 @@ function renderTalk(){
       CARDS.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>`<button class="jcard ${c.warn?'warnc':''}" data-card="${i}">
         <div class="ko">🔊 ${esc(c.k)}</div>${c.warn?`<div class="wtag">${esc(c.warn)}</div>`:''}
         <div class="ja">${esc(c.ja.replace(/\n/g,''))}</div><div class="pr">${esc(c.pr)}</div></button>`).join('')
-    }</div>`).join('');
+    }</div>`).join('') +
+    `<div class="sec-title">📖 기본 단어장 (눌러서 듣기)</div><div class="grid3">${WORDS.map((w,i)=>`<button class="wbtn" data-word="${i}"><b>${esc(w.k)}</b><span class="wja">${esc(w.ja)}</span><span class="wpr">${esc(w.pr)}</span></button>`).join('')}</div>`;
 }
 const player = new Audio(); let curAudio = null, mScale = 1;
 function openCard(c){
@@ -671,6 +1081,350 @@ $('#mClose').onclick = () => { try{ if (history.state && history.state.modal){ h
 $('#mSize').onclick = () => { mScale = mScale >= 1.3 ? 0.75 : +(mScale + 0.15).toFixed(2); $('#mja').style.fontSize = `calc(clamp(34px,9.5vw,88px) * ${mScale})`; };
 $('#mPlay').onclick = () => { if (curAudio){ player.currentTime = 0; player.play().catch(()=>toast('음성을 재생할 수 없어요')); } };
 window.addEventListener('popstate', closeCard);
+
+
+/* =========================================================
+   6-2. 친구·자유 탭 (내 말 → 상대방 예상 대답 → 내 리액션)
+   ========================================================= */
+const FRIEND = [
+{
+"title": "🥢 한국 전통 젓가락 선물 건네기",
+"me": [
+{
+"a": "f0",
+"ja": "これ、韓国の伝統的なお箸です！",
+"pr": "코레, 칸코쿠노 덴토테키나 오하시데스!",
+"ko": "이거 한국 전통 젓가락이에요!"
+},
+{
+"a": "f1",
+"ja": "韓国からのちょっとしたお土産です。よかったら受け取ってください！",
+"pr": "칸코쿠카라노 촛토시타 오미야게데스. 요캇타라 우케톳테 쿠다사이!",
+"ko": "한국에서 가져온 작은 선물이에요. 괜찮으시면 받아 주세요!"
+},
+{
+"a": "f2",
+"ja": "韓国のお箸は日本と違って、平らで金属なんです。",
+"pr": "칸코쿠노 오하시와 니혼토 치갓테, 타이라데 킨조쿠난데스.",
+"ko": "한국 젓가락은 일본이랑 다르게 납작하고 금속이에요."
+},
+{
+"a": "f3",
+"ja": "ぜひ食事の時に使ってみてください！",
+"pr": "제히 쇼쿠지노 토키니 츠캇테 미테 쿠다사이!",
+"ko": "식사하실 때 꼭 써 보세요!"
+}
+],
+"they": [
+{
+"a": "f4",
+"tag": "기뻐함",
+"ja": "えっ、いいんですか？ありがとうございます！",
+"pr": "엣, 이인데스카? 아리가토 고자이마스!",
+"ko": "어, 받아도 되나요? 감사합니다!"
+},
+{
+"a": "f5",
+"tag": "칭찬",
+"ja": "わあ、きれい！大事に使います！",
+"pr": "와아, 키레이! 다이지니 츠카이마스!",
+"ko": "와, 예쁘다! 소중히 쓸게요!"
+},
+{
+"a": "f6",
+"tag": "농담",
+"ja": "韓国のお箸、使うの難しいんですよね（笑）",
+"pr": "칸코쿠노 오하시, 츠카우노 무즈카시인 데스요네",
+"ko": "한국 젓가락 쓰기 어렵죠 ㅎㅎ"
+},
+{
+"a": "f7",
+"tag": "질문",
+"ja": "重くないですか？",
+"pr": "오모쿠나이 데스카?",
+"ko": "안 무거워요?"
+}
+],
+"react": [
+{
+"a": "f8",
+"ja": "どういたしまして！喜んでもらえて嬉しいです。",
+"pr": "도이타시마시테! 요로콘데 모라에테 우레시이데스.",
+"ko": "천만에요! 좋아해 주셔서 기뻐요."
+},
+{
+"a": "f9",
+"ja": "最初はちょっと難しいですが、慣れると便利ですよ！",
+"pr": "사이쇼와 촛토 무즈카시이데스가, 나레루토 벤리데스요!",
+"ko": "처음엔 좀 어렵지만 익숙해지면 편해요!"
+}
+]
+},
+{
+"title": "🪑 옆에 앉아도 될까요?",
+"me": [
+{
+"a": "f10",
+"ja": "隣に座ってもいいですか？",
+"pr": "토나리니 스왓테모 이이데스카?",
+"ko": "옆에 앉아도 될까요?"
+}
+],
+"they": [
+{
+"a": "f11",
+"tag": "긍정",
+"ja": "どうぞ！いいですよ！",
+"pr": "도조! 이이데스요!",
+"ko": "앉으세요! 좋아요!"
+},
+{
+"a": "f12",
+"tag": "거절",
+"ja": "すみません、連れがいます。",
+"pr": "스미마센, 츠레가 이마스.",
+"ko": "죄송해요, 일행이 있어요."
+}
+],
+"react": [
+{
+"a": "f13",
+"when": "긍정이면",
+"ja": "ありがとうございます！",
+"pr": "아리가토 고자이마스!",
+"ko": "감사합니다!"
+},
+{
+"a": "f14",
+"when": "거절이면",
+"ja": "あ、すみません！",
+"pr": "아, 스미마센!",
+"ko": "아, 죄송합니다!"
+}
+]
+},
+{
+"title": "🍶 추천 메뉴·술이 뭐예요?",
+"me": [
+{
+"a": "f15",
+"ja": "おすすめのメニュー（お酒）はどれですか？",
+"pr": "오스스메노 메뉴 (오사케)와 도레데스카?",
+"ko": "추천 메뉴(술)는 뭐예요?"
+}
+],
+"they": [
+{
+"a": "f16",
+"tag": "추천",
+"ja": "これ美味しいですよ！",
+"pr": "코레 오이시이데스요!",
+"ko": "이거 맛있어요!"
+},
+{
+"a": "f17",
+"tag": "추천",
+"ja": "生ビール（ハイボール）がおすすめです。",
+"pr": "나마비루 (하이보루)가 오스스메데스.",
+"ko": "생맥주(하이볼) 추천해요."
+}
+],
+"react": [
+{
+"a": "f18",
+"ja": "じゃあ、それにします！",
+"pr": "쟈아, 소레니 시마스!",
+"ko": "그럼 그걸로 할게요!"
+}
+]
+},
+{
+"title": "🍻 같이 건배할까요?",
+"me": [
+{
+"a": "f19",
+"ja": "一緒に乾杯しませんか？",
+"pr": "잇쇼니 칸파이 시마센카?",
+"ko": "같이 건배할까요?"
+}
+],
+"they": [
+{
+"a": "f20",
+"tag": "긍정",
+"ja": "いいですね！乾杯！",
+"pr": "이이데스네! 칸파이!",
+"ko": "좋네요! 건배!"
+},
+{
+"a": "f21",
+"tag": "긍정",
+"ja": "ぜひ！",
+"pr": "제히!",
+"ko": "꼭이요!"
+},
+{
+"a": "f22",
+"tag": "정중한 거절",
+"ja": "すみません、もうすぐ帰るので。",
+"pr": "스미마센, 모 스구 카에루노데.",
+"ko": "죄송해요, 곧 갈 거라서요."
+}
+],
+"react": [
+{
+"a": "f23",
+"when": "긍정이면",
+"ja": "乾杯！",
+"pr": "칸파이!",
+"ko": "건배!"
+},
+{
+"a": "f24",
+"when": "거절이면",
+"ja": "そうですか、お疲れ様です！",
+"pr": "소데스카, 오츠카레사마데스!",
+"ko": "그러시군요, 수고하셨어요!"
+}
+]
+},
+{
+"title": "🏮 여기 현지인이 많은 곳인가요?",
+"me": [
+{
+"a": "f25",
+"ja": "ここは地元の人が多いですか？",
+"pr": "코코와 지모토노 히토가 오오이데스카?",
+"ko": "여기는 현지인이 많은 곳인가요?"
+}
+],
+"they": [
+{
+"a": "f26",
+"tag": "대답",
+"ja": "はい、常連さんが多いですよ。",
+"pr": "하이, 죠렌상가 오오이데스요.",
+"ko": "네, 단골손님이 많아요."
+},
+{
+"a": "f27",
+"tag": "대답",
+"ja": "観光客も結構来ますよ。",
+"pr": "캉코캬쿠모 켓코 키마스요.",
+"ko": "관광객도 꽤 와요."
+}
+],
+"react": [
+{
+"a": "f28",
+"ja": "なるほど！いいお店ですね。",
+"pr": "나루호도! 이이 오미세데스네.",
+"ko": "그렇군요! 좋은 가게네요."
+}
+]
+},
+{
+"title": "📸 사진 좀 찍어 주실 수 있나요?",
+"me": [
+{
+"a": "f29",
+"ja": "写真、撮っていただいてもいいですか？",
+"pr": "샤신, 톳테 이타다이테모 이이데스카?",
+"ko": "사진 좀 찍어 주실 수 있나요?"
+}
+],
+"they": [
+{
+"a": "f30",
+"tag": "긍정",
+"ja": "いいですよ！はい、チーズ！",
+"pr": "이이데스요! 하이, 치즈!",
+"ko": "좋아요! 자, 치즈!"
+},
+{
+"a": "f31",
+"tag": "확인 질문",
+"ja": "縦ですか？横ですか？",
+"pr": "타테데스카? 요코데스카?",
+"ko": "세로로 찍을까요, 가로로 찍을까요?"
+}
+],
+"react": [
+{
+"a": "f32",
+"when": "세로면",
+"ja": "縦でお願いします！",
+"pr": "타테데 오네가이시마스!",
+"ko": "세로로 부탁해요!"
+},
+{
+"a": "f33",
+"when": "가로면",
+"ja": "横でお願いします！",
+"pr": "요코데 오네가이시마스!",
+"ko": "가로로 부탁해요!"
+}
+]
+},
+{
+"title": "📱 인스타·라인 교환할까요?",
+"me": [
+{
+"a": "f34",
+"ja": "よかったら、インスタ（LINE）交換しませんか？",
+"pr": "요캇타라, 인스타 (라인) 코칸 시마센카?",
+"ko": "괜찮으면 인스타(라인) 교환할까요?"
+}
+],
+"they": [
+{
+"a": "f35",
+"tag": "긍정",
+"ja": "いいですよ！アカウント教えてください。",
+"pr": "이이데스요! 아카운토 오시에테 쿠다사이.",
+"ko": "좋아요! 계정 알려 주세요."
+},
+{
+"a": "f36",
+"tag": "정중한 거절",
+"ja": "すみません、SNSやってないんです。",
+"pr": "스미마센, 에스에누에스 얏테나인데스.",
+"ko": "죄송해요, SNS 안 해요."
+}
+],
+"react": [
+{
+"a": "f37",
+"when": "긍정이면",
+"ja": "QRコード出しますね！",
+"pr": "큐아루 코도 다시마스네!",
+"ko": "QR코드 띄워 드릴게요!"
+},
+{
+"a": "f38",
+"when": "거절이면",
+"ja": "わかりました、大丈夫です！",
+"pr": "와카리마시타, 다이죠부데스!",
+"ko": "알겠습니다, 괜찮아요!"
+}
+]
+}
+];
+function lineRow(l, kind, ref){
+  const chip = kind==='they' && l.tag ? `<span class="chip2">${esc(l.tag)}</span>` : (l.when ? `<span class="chip2 re">${esc(l.when)}</span>` : '');
+  return `<div class="ln ${kind}"><div class="lt">${chip}<div class="lja">${esc(l.ja)}</div><div class="lpr">${esc(l.pr)}</div><div class="lko">${esc(l.ko)}</div></div>
+    <div class="lbtns"><button class="pbtn" data-play="${l.a}" aria-label="듣기">🔊</button>${kind!=='they'?`<button class="pbtn big" data-fl="${ref}">크게</button>`:''}</div></div>`;
+}
+function renderFriend(){
+  return `<div class="info">🗣️ <b>내가 할 말</b>은 🔊로 듣거나 <b>크게</b>를 눌러 상대에게 보여 주세요.<br>👂 <b>상대방 예상 대답</b>은 여성 목소리로 미리 들어 두면 알아듣기 쉬워요.</div>` +
+    FRIEND.map((d,i)=>`<div class="card">
+      <h3>${esc(d.title)}</h3>
+      <div class="dlab me">🗣️ 내가 할 말</div>${d.me.map((l,j)=>lineRow(l,'me',`${i}:me:${j}`)).join('')}
+      <div class="dlab they">👂 상대방이 이렇게 답하면?</div>${d.they.map((l,j)=>lineRow(l,'they',`${i}:they:${j}`)).join('')}
+      <div class="dlab re">↪️ 이어서 내 리액션</div>${d.react.map((l,j)=>lineRow(l,'re',`${i}:react:${j}`)).join('')}
+    </div>`).join('');
+}
+function playOnly(a){ player.pause(); player.src = 'audio/' + a + '.mp3'; player.currentTime = 0; player.play().catch(()=>toast('음성을 재생할 수 없어요')); }
 
 /* =========================================================
    7. 환율·가계부 탭
@@ -843,7 +1597,7 @@ function renderCheck(){
 /* =========================================================
    9. 렌더 & 이벤트
    ========================================================= */
-const RENDER = {sched:renderSched, food:renderFood, talk:renderTalk, money:renderMoney, check:renderCheck};
+const RENDER = {sched:renderSched, food:renderFood, talk:renderTalk, friend:renderFriend, money:renderMoney, check:renderCheck};
 function render(keepScroll){
   const y = window.scrollY;
   document.documentElement.classList.toggle('big', !!S.big);
@@ -860,15 +1614,18 @@ $('#nav').onclick = e => { const b = e.target.closest('button'); if(!b) return; 
 function keepForm(fn){ const a = $('#eAmt')?.value || '', m = $('#eMemo')?.value || ''; fn(); if ($('#eAmt')){ $('#eAmt').value = a; $('#eMemo').value = m; } }
 
 $('#app').addEventListener('click', e => {
-  const t = e.target.closest('[data-day],[data-opt],[data-done],[data-ftab],[data-drink],[data-card],[data-cardid],[data-copy],[data-qy],[data-tfm],[data-ecur],[data-ecat],[data-epay],[data-edel],[data-cdel],[data-cadd],#eAdd,#ckReset');
+  const t = e.target.closest('[data-day],[data-opt],[data-done],[data-ftab],[data-drink],[data-play],[data-fl],[data-card],[data-word],[data-cardid],[data-copy],[data-qy],[data-tfm],[data-ecur],[data-ecat],[data-epay],[data-edel],[data-cdel],[data-cadd],#eAdd,#ckReset');
   if (!t) return;
   const ds = t.dataset;
   if (ds.day!=null){ S.day = +ds.day; save(); render(); return; }
   if (ds.opt){ S.opt[ds.opt] = ds.v; save(); render(true); return; }
   if (ds.done){ S.done[ds.done] = !S.done[ds.done]; save(); render(true); return; }
   if (ds.ftab){ S.foodTab = ds.ftab; save(); render(true); return; }
+  if (ds.play){ playOnly(ds.play); return; }
+  if (ds.fl){ const [i,part,j] = ds.fl.split(':'); const d = FRIEND[+i], l = d[part][+j]; openCard({a:l.a, k:d.title, ja:l.ja, pr:l.pr, ko:l.ko}); return; }
   if (ds.drink){ const [g,i] = ds.drink.split(':'); const x = DRINKS[g][+i]; openCard({a:x.a, k:x.ko, ja:x.ja, pr:x.pr, ko:x.kor}); return; }
   if (ds.card!=null){ openCard(CARDS[+ds.card]); return; }
+  if (ds.word!=null){ const w = WORDS[+ds.word]; openCard({a:w.a, k:'📖 ' + w.k, ja:w.ja, pr:w.pr, ko:w.k}); return; }
   if (ds.cardid){ const c = CARDS.find(x=>x.a===ds.cardid); if (c) openCard(c); return; }
   if (ds.copy!=null){ copy(ds.copy); return; }
   if (ds.qy){ calcYen = ds.qy; render(true); return; }
